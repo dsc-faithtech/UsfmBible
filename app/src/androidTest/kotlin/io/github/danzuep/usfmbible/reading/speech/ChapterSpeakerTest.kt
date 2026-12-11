@@ -49,12 +49,13 @@ class ChapterSpeakerTest {
         val events = mutableListOf<String>()
         val speaker = ChapterSpeaker(engine, TestSpeechPreferences(), listener(events))
         try {
+            val verse16 = "Abraham listened to Ephron, and weighed the silver."
             val verse17 = "So the field of Ephron, which was in Machpelah, which was before Mamre, the field, the cave"
             val verse18 = "and all the trees that were in the field, that were in all of its borders, were deeded"
             val genesis = { verse: Int -> VerseIndex(0, 22, verse - 1) }
             speaker.speak(
                 listOf(
-                    genesis(16) to "Abraham listened to Ephron, and weighed the silver.",
+                    genesis(16) to verse16,
                     genesis(17) to verse17,
                     genesis(18) to verse18
                 ),

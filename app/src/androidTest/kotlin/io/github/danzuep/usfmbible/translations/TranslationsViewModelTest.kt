@@ -115,7 +115,7 @@ class TranslationsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_loadTranslations(),_called_in_init`() = runTest {
+    fun `test_loadTranslations__called_in_init`() = runTest {
         assertEquals(createDefaultViewState(), translationsViewModel.viewState().first())
         coVerify(exactly = 1) { translationManager.reload(false) }
     }
@@ -135,7 +135,7 @@ class TranslationsViewModelTest : BaseUnitTest() {
     )
 
     @Test
-    fun `test_loadTranslations(),_without_available_and_downloaded_translations`() = runTest {
+    fun `test_loadTranslations__without_available_and_downloaded_translations`() = runTest {
         every { translationManager.availableTranslations() } returns flowOf(emptyList())
         every { translationManager.downloadedTranslations() } returns flowOf(emptyList())
 
@@ -178,7 +178,7 @@ class TranslationsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_loadTranslations(),_with_downloaded_but_without_available_translations`() = runTest {
+    fun `test_loadTranslations__with_downloaded_but_without_available_translations`() = runTest {
         every { translationManager.availableTranslations() } returns flowOf(emptyList())
         every { translationManager.downloadedTranslations() } returns flowOf(listOf(
             MockContents.cuvDownloadedTranslationInfo, MockContents.bbeDownloadedTranslationInfo, MockContents.msgDownloadedTranslationInfo
@@ -205,7 +205,7 @@ class TranslationsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_loadTranslations(),_with_available_but_without_downloaded_translations`() = runTest {
+    fun `test_loadTranslations__with_available_but_without_downloaded_translations`() = runTest {
         every { translationManager.availableTranslations() } returns flowOf(listOf(
             MockContents.cuvTranslationInfo, MockContents.bbeTranslationInfo, MockContents.msgTranslationInfo
         ))
@@ -233,7 +233,7 @@ class TranslationsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_selectTranslation(),_with_translation_not_downloaded_yet`() = runTest {
+    fun `test_selectTranslation__with_translation_not_downloaded_yet`() = runTest {
         translationsViewModel.selectTranslation(MockContents.kjvTranslationInfo)
         assertEquals(
             createDefaultViewState().copy(error = TranslationsViewModel.ViewState.Error.TranslationNotInstalledError),
@@ -245,7 +245,7 @@ class TranslationsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_selectTranslation(),_with_exception`() = runTest {
+    fun `test_selectTranslation__with_exception`() = runTest {
         coEvery { bibleReadingManager.saveCurrentTranslation("KJV") } throws RuntimeException("random exception")
 
         translationsViewModel.selectTranslation(MockContents.kjvDownloadedTranslationInfo)
@@ -259,7 +259,7 @@ class TranslationsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_selectTranslation()`() = runTest {
+    fun `test_selectTranslation`() = runTest {
         coEvery { bibleReadingManager.saveCurrentTranslation("KJV") } returns Unit
 
         val viewAction = async(Dispatchers.Unconfined) { translationsViewModel.viewAction().first() }
@@ -270,7 +270,7 @@ class TranslationsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_downloadTranslation(),_goes_back_when_completed`() = runTest {
+    fun `test_downloadTranslation__goes_back_when_completed`() = runTest {
         every { translationManager.downloadTranslation(MockContents.kjvTranslationInfo) } returns flowOf(100, 101)
 
         val viewAction = async(Dispatchers.Unconfined) { translationsViewModel.viewAction().first() }
@@ -281,7 +281,7 @@ class TranslationsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_downloadTranslation(),_stays_when_failed`() = runTest {
+    fun `test_downloadTranslation__stays_when_failed`() = runTest {
         every { translationManager.downloadTranslation(MockContents.kjvTranslationInfo) } returns flowOf(-1)
 
         val actions = mutableListOf<TranslationsViewModel.ViewAction>()
@@ -294,7 +294,7 @@ class TranslationsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_downloadTranslation(),_with_translation_already_downloaded`() = runTest {
+    fun `test_downloadTranslation__with_translation_already_downloaded`() = runTest {
         translationsViewModel.downloadTranslation(MockContents.kjvDownloadedTranslationInfo)
         assertEquals(
             createDefaultViewState().copy(error = TranslationsViewModel.ViewState.Error.TranslationAlreadyInstalledError),
@@ -306,7 +306,7 @@ class TranslationsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_downloadTranslation(),_with_exception`() = runTest {
+    fun `test_downloadTranslation__with_exception`() = runTest {
         every { translationManager.downloadTranslation(MockContents.kjvTranslationInfo) } returns flowOf(-1)
 
         translationsViewModel.downloadTranslation(MockContents.kjvTranslationInfo)
@@ -324,7 +324,7 @@ class TranslationsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_downloadTranslation(),_with_cancellation`() = runTest {
+    fun `test_downloadTranslation__with_cancellation`() = runTest {
         every { translationManager.downloadTranslation(MockContents.kjvTranslationInfo) } returns flow {
             while (true) delay(100L)
         }
@@ -340,7 +340,7 @@ class TranslationsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_downloadTranslation()`() = runTest {
+    fun `test_downloadTranslation`() = runTest {
         every { translationManager.downloadTranslation(MockContents.kjvTranslationInfo) } returns flow {
             delay(100L)
             emit(1)
@@ -387,7 +387,7 @@ class TranslationsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_removeTranslation(),_with_translation_not_yet_downloaded`() = runTest {
+    fun `test_removeTranslation__with_translation_not_yet_downloaded`() = runTest {
         translationsViewModel.removeTranslation(MockContents.kjvTranslationInfo)
         assertEquals(
             createDefaultViewState().copy(error = TranslationsViewModel.ViewState.Error.TranslationNotInstalledError),
@@ -399,7 +399,7 @@ class TranslationsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_removeTranslation(),_with_exception`() = runTest {
+    fun `test_removeTranslation__with_exception`() = runTest {
         coEvery { translationManager.removeTranslation(MockContents.kjvDownloadedTranslationInfo) } throws RuntimeException("random exception")
 
         translationsViewModel.removeTranslation(MockContents.kjvDownloadedTranslationInfo)
@@ -417,7 +417,7 @@ class TranslationsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_removeTranslation()`() = runTest {
+    fun `test_removeTranslation`() = runTest {
         coEvery { translationManager.removeTranslation(MockContents.kjvDownloadedTranslationInfo) } returns Unit
 
         translationsViewModel.removeTranslation(MockContents.kjvDownloadedTranslationInfo)

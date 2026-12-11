@@ -37,7 +37,7 @@ import kotlin.test.assertTrue
 @RunWith(AndroidJUnit4::class)
 class SpanTest : BaseUnitTest() {
     @Test
-    fun `test_createDrawableSpan_with_non-existing_drawable`() {
+    fun `test_createDrawableSpan_with_non_existing_drawable`() {
         val context = mockk<Context>().apply { every { getDrawable(any()) } returns null }
         assertNull(createDrawableSpan(context, R.drawable.ic_bookmark))
     }

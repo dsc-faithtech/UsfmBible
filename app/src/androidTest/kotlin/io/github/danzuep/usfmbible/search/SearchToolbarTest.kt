@@ -46,7 +46,7 @@ class SearchToolbarTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_initialize()`() {
+    fun `test_initialize`() {
         var onSearchByReferenceChangedCalled = 0
         var onIncludeOldTestamentChangedCalled = 0
         var onIncludeNewTestamentChangedCalled = 0
@@ -163,7 +163,7 @@ class SearchToolbarTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_setSearchConfiguration()`() {
+    fun `test_setSearchConfiguration`() {
         searchToolbar.setSearchConfiguration(
             searchByReference = true,
             includeOldTestament = true,
@@ -200,7 +200,7 @@ class SearchToolbarTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_setQuery()_does_not_submit_the_query`() {
+    fun `test_setQuery__does_not_submit_the_query`() {
         val submitted = mutableListOf<String>()
         val changed = mutableListOf<String>()
         searchToolbar.initialize(

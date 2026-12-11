@@ -99,7 +99,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_viewState(),_from_constructor`() = runTest {
+    fun `test_viewState__from_constructor`() = runTest {
         val packageInfo = PackageInfo().apply { versionName = "version_name" }
         val packageManager = mockk<PackageManager>().apply {
             every { getPackageInfo(any<String>(), any<Int>()) } returns packageInfo
@@ -135,7 +135,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     )
 
     @Test
-    fun `test_saveFontSizeScale()`() = runTest {
+    fun `test_saveFontSizeScale`() = runTest {
         every { settingsManager.settings() } returns flowOf(Settings.DEFAULT)
         coEvery { settingsManager.saveSettings(Settings.DEFAULT.copy(fontSizeScale = 2.0F)) } returns Unit
 
@@ -156,7 +156,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_saveKeepScreenOn()`() = runTest {
+    fun `test_saveKeepScreenOn`() = runTest {
         every { settingsManager.settings() } returns flowOf(Settings.DEFAULT)
         coEvery { settingsManager.saveSettings(Settings.DEFAULT.copy(keepScreenOn = false)) } returns Unit
 
@@ -177,7 +177,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_saveNightMode()`() = runTest {
+    fun `test_saveNightMode`() = runTest {
         mockkStatic(AppCompatDelegate::class)
         every { settingsManager.settings() } returns flowOf(Settings.DEFAULT)
         coEvery { settingsManager.saveSettings(Settings.DEFAULT.copy(nightMode = Settings.NIGHT_MODE_OFF)) } returns Unit
@@ -207,7 +207,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_saveSimpleReadingModeOn()`() = runTest {
+    fun `test_saveSimpleReadingModeOn`() = runTest {
         every { settingsManager.settings() } returns flowOf(Settings.DEFAULT)
         coEvery { settingsManager.saveSettings(Settings.DEFAULT.copy(simpleReadingModeOn = true)) } returns Unit
 
@@ -228,7 +228,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_saveShowSearchButton()`() = runTest {
+    fun `test_saveShowSearchButton`() = runTest {
         every { settingsManager.settings() } returns flowOf(Settings.DEFAULT)
         coEvery { settingsManager.saveSettings(Settings.DEFAULT.copy(showSearchButton = false)) } returns Unit
 
@@ -249,7 +249,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_saveDefaultHighlightColor()`() = runTest {
+    fun `test_saveDefaultHighlightColor`() = runTest {
         every { settingsManager.settings() } returns flowOf(Settings.DEFAULT)
         coEvery { settingsManager.saveSettings(Settings.DEFAULT.copy(defaultHighlightColor = Highlight.COLOR_BLUE)) } returns Unit
 
@@ -270,7 +270,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_selectFontSizeScale()`() = runTest {
+    fun `test_selectFontSizeScale`() = runTest {
         every { settingsManager.settings() } returns flowOf(Settings.DEFAULT)
 
         settingsViewModel.selectFontSizeScale()
@@ -292,7 +292,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_selectNightMode()`() = runTest {
+    fun `test_selectNightMode`() = runTest {
         every { settingsManager.settings() } returns flowOf(Settings.DEFAULT)
 
         settingsViewModel.selectNightMode()
@@ -315,7 +315,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_selectHighlightColor()`() = runTest {
+    fun `test_selectHighlightColor`() = runTest {
         every { settingsManager.settings() } returns flowOf(Settings.DEFAULT)
 
         settingsViewModel.selectHighlightColor()
@@ -343,7 +343,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_backup()`() = runTest {
+    fun `test_backup`() = runTest {
         val viewAction = async(Dispatchers.Unconfined) { settingsViewModel.viewAction().first() }
 
         settingsViewModel.backup()
@@ -353,7 +353,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_backup(),_with_null_uri`() = runTest {
+    fun `test_backup__with_null_uri`() = runTest {
         settingsViewModel.backup(null)
         assertEquals(
             createDefaultViewState().copy(error = SettingsViewModel.ViewState.Error.BackupError),
@@ -365,7 +365,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_backup(),_with_exception`() = runTest {
+    fun `test_backup__with_exception`() = runTest {
         every { app.contentResolver } throws RuntimeException("random exception")
 
         settingsViewModel.backup(Uri.EMPTY.toString())
@@ -394,7 +394,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_backup(),_with_openOutputStream_returning_null`() = runTest {
+    fun `test_backup__with_openOutputStream_returning_null`() = runTest {
         every { resolver.openOutputStream(Uri.EMPTY) } returns null
 
         settingsViewModel.backup(Uri.EMPTY.toString())
@@ -417,7 +417,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_backup(),_success`() = runTest {
+    fun `test_backup__success`() = runTest {
         coEvery { backupManager.prepareForBackup() } returns "{}"
 
         settingsViewModel.backup(uri.toString())
@@ -431,7 +431,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_restore()`() = runTest {
+    fun `test_restore`() = runTest {
         val viewAction = async(Dispatchers.Unconfined) { settingsViewModel.viewAction().first() }
 
         settingsViewModel.restore()
@@ -440,7 +440,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_restore(),_with_null_uri`() = runTest {
+    fun `test_restore__with_null_uri`() = runTest {
         settingsViewModel.restore(null)
         assertEquals(
             createDefaultViewState().copy(error = SettingsViewModel.ViewState.Error.RestoreError),
@@ -452,7 +452,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_restore(),_with_exception`() = runTest {
+    fun `test_restore__with_exception`() = runTest {
         every { app.contentResolver } throws RuntimeException("random exception")
 
         settingsViewModel.restore(Uri.EMPTY.toString())
@@ -481,7 +481,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_restore(),_with_openInputStream_returning_null`() = runTest {
+    fun `test_restore__with_openInputStream_returning_null`() = runTest {
         every { resolver.openInputStream(Uri.EMPTY) } returns null
 
         settingsViewModel.restore(Uri.EMPTY.toString())
@@ -504,7 +504,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_restore(),_success`() = runTest {
+    fun `test_restore__success`() = runTest {
         coEvery { backupManager.restore("{}") } returns Unit
 
         settingsViewModel.restore(uri.toString())
@@ -518,7 +518,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_saveRubyOn()`() = runTest {
+    fun `test_saveRubyOn`() = runTest {
         every { settingsManager.settings() } returns flowOf(Settings.DEFAULT)
         coEvery { settingsManager.saveSettings(Settings.DEFAULT.copy(rubyOn = false)) } returns Unit
 
@@ -529,7 +529,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_openRateMe()`() = runTest {
+    fun `test_openRateMe`() = runTest {
         val viewAction = async(Dispatchers.Unconfined) { settingsViewModel.viewAction().first() }
 
         settingsViewModel.openRateMe()
@@ -537,7 +537,7 @@ class SettingsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_openWebsite()`() = runTest {
+    fun `test_openWebsite`() = runTest {
         val viewAction = async(Dispatchers.Unconfined) { settingsViewModel.viewAction().first() }
 
         settingsViewModel.openWebsite()

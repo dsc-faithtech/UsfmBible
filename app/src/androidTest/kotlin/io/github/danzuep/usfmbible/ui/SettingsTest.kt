@@ -46,7 +46,7 @@ class SettingsTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_getPrimaryTextSize()`() {
+    fun `test_getPrimaryTextSize`() {
         every { resources.getDimension(R.dimen.text_primary) } returns 12.0F
         assertEquals(24.0F, Settings.DEFAULT.copy(fontSizeScale = 2.0F).getPrimaryTextSize(resources))
 
@@ -56,7 +56,7 @@ class SettingsTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_getSecondaryTextSize()`() {
+    fun `test_getSecondaryTextSize`() {
         every { resources.getDimension(R.dimen.text_secondary) } returns 12.0F
         assertEquals(24.0F, Settings.DEFAULT.copy(fontSizeScale = 2.0F).getSecondaryTextSize(resources))
 
@@ -66,7 +66,7 @@ class SettingsTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_setPrimaryTextSize()`() {
+    fun `test_setPrimaryTextSize`() {
         every { resources.getDimension(R.dimen.text_primary) } returns 12.0F
         every { textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, 24.0F) } returns Unit
 
@@ -75,7 +75,7 @@ class SettingsTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_setSecondaryTextSize()`() {
+    fun `test_setSecondaryTextSize`() {
         every { resources.getDimension(R.dimen.text_secondary) } returns 12.0F
         every { textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, 24.0F) } returns Unit
 

@@ -56,7 +56,7 @@ class AnnotatedVerseActivityTest : BaseActivityTest() {
     override fun createContainer(application: Application) = TestContainer(application, mockNavigator, viewModel)
 
     @Test
-    fun `test_adapter_viewEvent,_OpenVerse`() {
+    fun `test_adapter_viewEvent__OpenVerse`() {
         withActivity<BookmarksActivity> { activity ->
             val adapter: AnnotatedVerseAdapter = (activity as AnnotatedVerseActivity<*, *>).getProperty("adapter")
             val onViewEvent: (AnnotatedVerseAdapter.ViewEvent) -> Unit = adapter.getProperty("onViewEvent")
@@ -67,7 +67,7 @@ class AnnotatedVerseActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_adapter_viewEvent,_ShowPreview`() {
+    fun `test_adapter_viewEvent__ShowPreview`() {
         withActivity<BookmarksActivity> { activity ->
             val adapter: AnnotatedVerseAdapter = (activity as AnnotatedVerseActivity<*, *>).getProperty("adapter")
             val onViewEvent: (AnnotatedVerseAdapter.ViewEvent) -> Unit = adapter.getProperty("onViewEvent")
@@ -78,7 +78,7 @@ class AnnotatedVerseActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewActionEmitted(),_OpenReadingScreen`() {
+    fun `test_onViewActionEmitted__OpenReadingScreen`() {
         every { viewModel.viewAction() } returns flowOf(AnnotatedVerseViewModel.ViewAction.OpenReadingScreen)
         every { mockNavigator.navigate(Screen.READING, any()) } returns Unit
 
@@ -88,7 +88,7 @@ class AnnotatedVerseActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewStateUpdated(),_with_null_preview,_and_null_error`() {
+    fun `test_onViewStateUpdated__with_null_preview__and_null_error`() {
         every { viewModel.viewState() } returns flowOf(AnnotatedVerseViewModel.ViewState(
             loading = true,
             sortOrder = Constants.SORT_BY_DATE,
@@ -106,7 +106,7 @@ class AnnotatedVerseActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewStateUpdated(),_with_preview,_and_null_error`() {
+    fun `test_onViewStateUpdated__with_preview__and_null_error`() {
         every { viewModel.viewState() } returns flowOf(AnnotatedVerseViewModel.ViewState(
             loading = false,
             sortOrder = Constants.SORT_BY_DATE,
@@ -133,7 +133,7 @@ class AnnotatedVerseActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewStateUpdated(),_with_null_preview,_and_AnnotatedVersesLoadingError_error`() {
+    fun `test_onViewStateUpdated__with_null_preview__and_AnnotatedVersesLoadingError_error`() {
         every { viewModel.viewState() } returns flowOf(AnnotatedVerseViewModel.ViewState(
             loading = false,
             sortOrder = Constants.SORT_BY_DATE,
@@ -151,7 +151,7 @@ class AnnotatedVerseActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewStateUpdated(),_with_null_preview,_and_PreviewLoadingError_error`() {
+    fun `test_onViewStateUpdated__with_null_preview__and_PreviewLoadingError_error`() {
         every { viewModel.viewState() } returns flowOf(AnnotatedVerseViewModel.ViewState(
             loading = false,
             sortOrder = Constants.SORT_BY_DATE,
@@ -174,7 +174,7 @@ class AnnotatedVerseActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewStateUpdated(),_with_null_preview,_and_SortOrderSavingError_error`() {
+    fun `test_onViewStateUpdated__with_null_preview__and_SortOrderSavingError_error`() {
         every { viewModel.viewState() } returns flowOf(AnnotatedVerseViewModel.ViewState(
             loading = false,
             sortOrder = Constants.SORT_BY_DATE,
@@ -192,7 +192,7 @@ class AnnotatedVerseActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewStateUpdated(),_with_null_preview,_and_VerseOpeningError_error`() {
+    fun `test_onViewStateUpdated__with_null_preview__and_VerseOpeningError_error`() {
         every { viewModel.viewState() } returns flowOf(AnnotatedVerseViewModel.ViewState(
             loading = false,
             sortOrder = Constants.SORT_BY_DATE,

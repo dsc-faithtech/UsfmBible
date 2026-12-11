@@ -64,7 +64,7 @@ class SearchActivityTest : BaseActivityTest() {
     override fun createContainer(application: Application) = TestContainer(application, mockNavigator, viewModel)
 
     @Test
-    fun `test_adapter_viewEvent,_OpenVerse`() {
+    fun `test_adapter_viewEvent__OpenVerse`() {
         withActivity<SearchActivity> { activity ->
             val adapter: SearchAdapter = activity.getProperty("adapter")
             val onViewEvent: (SearchAdapter.ViewEvent) -> Unit = adapter.getProperty("onViewEvent")
@@ -75,7 +75,7 @@ class SearchActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_adapter_viewEvent,_ShowPreview`() {
+    fun `test_adapter_viewEvent__ShowPreview`() {
         withActivity<SearchActivity> { activity ->
             val adapter: SearchAdapter = activity.getProperty("adapter")
             val onViewEvent: (SearchAdapter.ViewEvent) -> Unit = adapter.getProperty("onViewEvent")
@@ -103,7 +103,7 @@ class SearchActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewActionEmitted(),_OpenReadingScreen`() {
+    fun `test_onViewActionEmitted__OpenReadingScreen`() {
         val verseIndex = VerseIndex(18, 97, 8)
         val extras = slot<Map<String, Any?>>()
         every { viewModel.viewAction() } returns flowOf(SearchViewModel.ViewAction.OpenReadingScreen(verseIndex))
@@ -120,7 +120,7 @@ class SearchActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewStateUpdated(),_with_searchConfig,_null_searchResultSummary,_null_preview,_and_null_error`() {
+    fun `test_onViewStateUpdated__with_searchConfig__null_searchResultSummary__null_preview__and_null_error`() {
         every { viewModel.viewState() } returns flowOf(SearchViewModel.ViewState(
             loading = true,
             searchConfig = SearchConfiguration(
@@ -152,7 +152,7 @@ class SearchActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewStateUpdated(),_with_null_searchConfig,_searchResultSummary,_null_preview,_and_null_error`() {
+    fun `test_onViewStateUpdated__with_null_searchConfig__searchResultSummary__null_preview__and_null_error`() {
         every { viewModel.viewState() } returns flowOf(SearchViewModel.ViewState(
             loading = false,
             searchConfig = null,
@@ -177,7 +177,7 @@ class SearchActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewStateUpdated(),_with_null_searchConfig,_null_searchResultSummary,_preview,_and_null_error`() {
+    fun `test_onViewStateUpdated__with_null_searchConfig__null_searchResultSummary__preview__and_null_error`() {
         every { viewModel.viewState() } returns flowOf(SearchViewModel.ViewState(
             loading = false,
             searchConfig = null,
@@ -207,7 +207,7 @@ class SearchActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewStateUpdated(),_with_null_searchConfig,_null_searchResultSummary,_null_preview,_and_PreviewLoadingError_error`() {
+    fun `test_onViewStateUpdated__with_null_searchConfig__null_searchResultSummary__null_preview__and_PreviewLoadingError_error`() {
         every { viewModel.viewState() } returns flowOf(SearchViewModel.ViewState(
             loading = false,
             searchConfig = null,
@@ -232,7 +232,7 @@ class SearchActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewStateUpdated(),_with_null_searchConfig,_null_searchResultSummary,_null_preview,_and_SearchConfigUpdatingError_error`() {
+    fun `test_onViewStateUpdated__with_null_searchConfig__null_searchResultSummary__null_preview__and_SearchConfigUpdatingError_error`() {
         every { viewModel.viewState() } returns flowOf(SearchViewModel.ViewState(
             loading = false,
             searchConfig = null,
@@ -254,7 +254,7 @@ class SearchActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewStateUpdated(),_with_null_searchConfig,_null_searchResultSummary,_null_preview,_and_VerseOpeningError_error`() {
+    fun `test_onViewStateUpdated__with_null_searchConfig__null_searchResultSummary__null_preview__and_VerseOpeningError_error`() {
         every { viewModel.viewState() } returns flowOf(SearchViewModel.ViewState(
             loading = false,
             searchConfig = null,
@@ -275,7 +275,7 @@ class SearchActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewStateUpdated(),_with_null_searchConfig,_null_searchResultSummary,_null_preview,_and_VerseSearchingError_error`() {
+    fun `test_onViewStateUpdated__with_null_searchConfig__null_searchResultSummary__null_preview__and_VerseSearchingError_error`() {
         every { viewModel.viewState() } returns flowOf(SearchViewModel.ViewState(
             loading = false,
             searchConfig = null,

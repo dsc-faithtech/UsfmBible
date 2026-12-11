@@ -51,7 +51,7 @@ class SearchAdapterTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_getItemViewType()`() {
+    fun `test_getItemViewType`() {
         adapter.submitList(
             listOf(
                 SearchItem.Header(Settings.DEFAULT, ""),
@@ -80,12 +80,12 @@ class SearchAdapterTest : BaseUnitTest() {
     }
 
     @Test(expected = IllegalStateException::class)
-    fun `test_onCreateViewHolder(),_with_unsupported_viewType`() {
+    fun `test_onCreateViewHolder__with_unsupported_viewType`() {
         adapter.onCreateViewHolder(FrameLayout(context), 0)
     }
 
     @Test
-    fun `test_onCreateViewHolder()`() {
+    fun `test_onCreateViewHolder`() {
         adapter.onCreateViewHolder(FrameLayout(context), R.layout.item_title) as SearchViewHolder.Header
         adapter.onCreateViewHolder(FrameLayout(context), R.layout.item_search_note) as SearchViewHolder.Note
         adapter.onCreateViewHolder(FrameLayout(context), R.layout.item_search_verse) as SearchViewHolder.Verse

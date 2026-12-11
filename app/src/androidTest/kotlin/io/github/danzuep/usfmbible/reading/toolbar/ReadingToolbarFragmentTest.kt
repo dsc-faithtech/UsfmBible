@@ -74,7 +74,7 @@ class ReadingToolbarFragmentTest : BaseFragmentTest() {
     }
 
     @Test
-    fun `test_onViewStateUpdated(),_with_null_error`() {
+    fun `test_onViewStateUpdated__with_null_error`() {
         every { readingToolbarViewModel.viewState() } returns flowOf(ReadingToolbarViewModel.ViewState(
             title = "my title",
             translationItems = emptyList(),
@@ -88,7 +88,7 @@ class ReadingToolbarFragmentTest : BaseFragmentTest() {
     }
 
     @Test
-    fun `test_onViewStateUpdated(),_with_ParallelTranslationRequestingError_error`() {
+    fun `test_onViewStateUpdated__with_ParallelTranslationRequestingError_error`() {
         every { readingToolbarViewModel.viewState() } returns flowOf(ReadingToolbarViewModel.ViewState(
             title = "my title",
             translationItems = emptyList(),

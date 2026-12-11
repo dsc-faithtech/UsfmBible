@@ -55,7 +55,7 @@ class BookmarksViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_buildAnnotatedVerseItem()`() {
+    fun `test_buildAnnotatedVerseItem`() {
         assertEquals(
             AnnotatedVerseItem.Bookmark(
                 Settings.DEFAULT,

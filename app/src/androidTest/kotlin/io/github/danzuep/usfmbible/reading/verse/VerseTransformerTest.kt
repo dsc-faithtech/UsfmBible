@@ -121,7 +121,7 @@ class VerseTransformerTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_toStringForCopy_keeps_non-UTF8_characters_and_adds_the_translation_name`() {
+    fun `test_toStringForCopy_keeps_non_UTF8_characters_and_adds_the_translation_name`() {
         val text = "${HEADING}Title${HEADING}${PARAGRAPH}\u201CHello\u201D\u2014world\u00A0now\n\u2003Line two"
         assertEquals(
                 "John 1:16 T\n> \u201CHello\u201D\u2014world\u00A0now\n> \u2003Line two\n\n",

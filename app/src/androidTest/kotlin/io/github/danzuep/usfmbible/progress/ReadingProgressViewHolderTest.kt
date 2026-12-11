@@ -90,7 +90,7 @@ class ReadingProgressViewHolderTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_Book,_no_chapter_read,_and_collapsed`() {
+    fun `test_Book__no_chapter_read__and_collapsed`() {
         var expandedOrCollapseBookCalled = 0
         val viewHolder = ReadingProgressViewHolder.Book(
             inflater = LayoutInflater.from(context),
@@ -133,7 +133,7 @@ class ReadingProgressViewHolderTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_Book,_two_chapter_read,_and_expanded`() {
+    fun `test_Book__two_chapter_read__and_expanded`() {
         var expandedOrCollapseBookCalled = 0
         var openVerseCalled = 0
         val viewHolder = ReadingProgressViewHolder.Book(
@@ -210,7 +210,7 @@ class ReadingProgressViewHolderTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_Book,_bind_again_with_less_chapters`() {
+    fun `test_Book__bind_again_with_less_chapters`() {
         val viewHolder = ReadingProgressViewHolder.Book(
             inflater = LayoutInflater.from(context),
             parent = FrameLayout(context)

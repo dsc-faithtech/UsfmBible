@@ -415,7 +415,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_reorderTranslations()`() = runTest {
+    fun `test_reorderTranslations`() = runTest {
         coEvery { bibleReadingManager.reorderTranslations(listOf(MockContents.cuvShortName, MockContents.bbeShortName)) } returns Unit
 
         readingViewModel.reorderTranslations(listOf(MockContents.cuvShortName, MockContents.bbeShortName))

@@ -63,7 +63,7 @@ class ReadingToolbarViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_ViewState_title,_called_in_constructor`() = runTest {
+    fun `test_ViewState_title__called_in_constructor`() = runTest {
         every { bibleReadingManager.currentTranslation() } returns flowOf(MockContents.kjvShortName)
         every { bibleReadingManager.currentVerseIndex() } returns flowOf(VerseIndex(1, 2, 3))
         coEvery { bibleReadingManager.readBookShortNames(MockContents.kjvShortName) } returns MockContents.kjvBookShortNames
@@ -81,7 +81,7 @@ class ReadingToolbarViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_ViewState_translationItems,_called_in_constructor`() = runTest {
+    fun `test_ViewState_translationItems__called_in_constructor`() = runTest {
         every { bibleReadingManager.currentTranslation() } returns flowOf(MockContents.kjvShortName)
         every { bibleReadingManager.parallelTranslations() } returns flowOf(listOf(MockContents.msgShortName))
         every { translationManager.downloadedTranslations() } returns flowOf(listOf(
@@ -126,7 +126,7 @@ class ReadingToolbarViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_requestParallelTranslation(),_with_exception`() = runTest {
+    fun `test_requestParallelTranslation__with_exception`() = runTest {
         coEvery { bibleReadingManager.requestParallelTranslation(any()) } throws RuntimeException("random exception")
 
         readingToolbarViewModel.requestParallelTranslation(MockContents.kjvShortName)
@@ -162,7 +162,7 @@ class ReadingToolbarViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_requestParallelTranslation()`() = runTest {
+    fun `test_requestParallelTranslation`() = runTest {
         coEvery { bibleReadingManager.requestParallelTranslation(any()) } returns Unit
 
         readingToolbarViewModel.requestParallelTranslation(MockContents.kjvShortName)
@@ -178,7 +178,7 @@ class ReadingToolbarViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_removeParallelTranslation(),_with_exception`() = runTest {
+    fun `test_removeParallelTranslation__with_exception`() = runTest {
         coEvery { bibleReadingManager.removeParallelTranslation(any()) } throws RuntimeException("random exception")
 
         readingToolbarViewModel.removeParallelTranslation(MockContents.kjvShortName)
@@ -214,7 +214,7 @@ class ReadingToolbarViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_removeParallelTranslation()`() = runTest {
+    fun `test_removeParallelTranslation`() = runTest {
         every { bibleReadingManager.currentTranslation() } returns flowOf(MockContents.cuvShortName)
         coEvery { bibleReadingManager.removeParallelTranslation(any()) } returns Unit
 
@@ -232,7 +232,7 @@ class ReadingToolbarViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_selectTranslation(),_with_exception`() = runTest {
+    fun `test_selectTranslation__with_exception`() = runTest {
         coEvery { bibleReadingManager.saveCurrentTranslation(any()) } throws RuntimeException("random exception")
 
         readingToolbarViewModel.selectTranslation(MockContents.kjvShortName)
@@ -268,7 +268,7 @@ class ReadingToolbarViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_selectTranslation(),_failed_to_remove_selected_from_parallel`() = runTest {
+    fun `test_selectTranslation__failed_to_remove_selected_from_parallel`() = runTest {
         coEvery { bibleReadingManager.saveCurrentTranslation(any()) } returns Unit
         coEvery { bibleReadingManager.removeParallelTranslation(any()) } throws RuntimeException("random exception")
 
@@ -285,7 +285,7 @@ class ReadingToolbarViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_selectTranslation()`() = runTest {
+    fun `test_selectTranslation`() = runTest {
         coEvery { bibleReadingManager.saveCurrentTranslation(any()) } returns Unit
         coEvery { bibleReadingManager.removeParallelTranslation(any()) } returns Unit
 

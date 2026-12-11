@@ -55,7 +55,7 @@ class NotesViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_buildAnnotatedVerseItem()`() {
+    fun `test_buildAnnotatedVerseItem`() {
         assertEquals(
             AnnotatedVerseItem.Note(
                 Settings.DEFAULT,

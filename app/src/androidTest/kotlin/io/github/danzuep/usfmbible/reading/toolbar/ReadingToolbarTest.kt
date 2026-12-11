@@ -165,7 +165,7 @@ class ReadingToolbarTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_showTitle()`() {
+    fun `test_showTitle`() {
         readingToolbar.showTitle("1 Corinthians 13")
         assertEquals("1 Corinthians", readingToolbar.findViewById<TextView>(R.id.book_title).text.toString())
         assertEquals("13", readingToolbar.findViewById<TextView>(R.id.chapter_title).text.toString())

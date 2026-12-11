@@ -50,7 +50,7 @@ class PreviewAdapterTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_getItemViewType()`() {
+    fun `test_getItemViewType`() {
         adapter.submitList(listOf(
             PreviewItem.Verse(
                 settings = Settings.DEFAULT,
@@ -72,12 +72,12 @@ class PreviewAdapterTest : BaseUnitTest() {
     }
 
     @Test(expected = IllegalStateException::class)
-    fun `test_onCreateViewHolder(),_with_unsupported_viewType`() {
+    fun `test_onCreateViewHolder__with_unsupported_viewType`() {
         adapter.onCreateViewHolder(FrameLayout(context), 0)
     }
 
     @Test
-    fun `test_onCreateViewHolder()`() {
+    fun `test_onCreateViewHolder`() {
         adapter.onCreateViewHolder(FrameLayout(context), R.layout.item_preview_verse) as PreviewViewHolder.Verse
         adapter.onCreateViewHolder(FrameLayout(context), R.layout.item_preview_verse_with_query) as PreviewViewHolder.VerseWithQuery
     }

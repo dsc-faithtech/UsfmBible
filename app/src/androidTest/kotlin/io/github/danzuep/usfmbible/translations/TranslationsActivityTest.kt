@@ -54,7 +54,7 @@ class TranslationsActivityTest : BaseActivityTest() {
     override fun createContainer(application: Application) = TestContainer(application, mockNavigator, viewModel)
 
     @Test
-    fun `test_adapter_viewEvent,_SelectTranslation`() {
+    fun `test_adapter_viewEvent__SelectTranslation`() {
         withActivity<TranslationsActivity> { activity ->
             val adapter: TranslationsAdapter = activity.getProperty("adapter")
             val onViewEvent: (TranslationsAdapter.ViewEvent) -> Unit = adapter.getProperty("onViewEvent")
@@ -84,7 +84,7 @@ class TranslationsActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewActionEmitted(),_GoBack`() {
+    fun `test_onViewActionEmitted__GoBack`() {
         every { viewModel.viewAction() } returns flowOf(TranslationsViewModel.ViewAction.GoBack)
         every { mockNavigator.goBack() } returns Unit
 
@@ -94,7 +94,7 @@ class TranslationsActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewStateUpdated(),_with_null_error`() {
+    fun `test_onViewStateUpdated__with_null_error`() {
         every { viewModel.viewState() } returns flowOf(TranslationsViewModel.ViewState(
             loading = true,
             items = emptyList(),
@@ -112,7 +112,7 @@ class TranslationsActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewStateUpdated(),_with_completed_downloading_state,_and_TranslationDownloadingError_error`() {
+    fun `test_onViewStateUpdated__with_completed_downloading_state__and_TranslationDownloadingError_error`() {
         every { viewModel.viewState() } returns flowOf(TranslationsViewModel.ViewState(
             loading = false,
             items = listOf(
@@ -134,7 +134,7 @@ class TranslationsActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewStateUpdated(),_with_completed_removal_state,_and_TranslationRemovalError_error`() {
+    fun `test_onViewStateUpdated__with_completed_removal_state__and_TranslationRemovalError_error`() {
         every { viewModel.viewState() } returns flowOf(TranslationsViewModel.ViewState(
             loading = false,
             items = listOf(

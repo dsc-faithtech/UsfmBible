@@ -63,14 +63,14 @@ class PreviewViewDataTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_toVersePreviewItems()_with_single_verse`() {
+    fun `test_toVersePreviewItems__with_single_verse`() {
         val actual = toVersePreviewItems(listOf(MockContents.kjvVerses[0]))
         assertEquals(1, actual.size)
         assertEquals("1:1 In the beginning God created the heaven and the earth.", actual[0].textForDisplay.toString())
     }
 
     @Test
-    fun `test_toVersePreviewItems()_with_multiple_verses`() {
+    fun `test_toVersePreviewItems__with_multiple_verses`() {
         val actual = toVersePreviewItems(listOf(MockContents.kjvVerses[0], MockContents.kjvVerses[1]))
         assertEquals(2, actual.size)
         assertEquals("1:1 In the beginning God created the heaven and the earth.", actual[0].textForDisplay.toString())
@@ -81,7 +81,7 @@ class PreviewViewDataTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_toVersePreviewItems()_with_multiple_verses_but_not_consecutive`() {
+    fun `test_toVersePreviewItems__with_multiple_verses_but_not_consecutive`() {
         val actual = toVersePreviewItems(listOf(MockContents.msgVerses[0], MockContents.msgVerses[1], MockContents.msgVerses[2]))
         assertEquals(2, actual.size)
         assertEquals(

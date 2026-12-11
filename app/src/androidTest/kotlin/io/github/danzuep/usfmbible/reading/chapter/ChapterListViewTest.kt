@@ -104,7 +104,7 @@ class ChapterListViewTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_expandCurrentBook,_before_items_are_loaded`() {
+    fun `test_expandCurrentBook__before_items_are_loaded`() {
         val chapterListView = ChapterListView(ApplicationProvider.getApplicationContext())
         chapterListView.initialize { fail() }
         chapterListView.setCurrentChapter(currentBookIndex = 0, currentChapterIndex = 0)

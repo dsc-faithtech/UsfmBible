@@ -69,7 +69,7 @@ class SettingsActivityTest : BaseActivityTest() {
     fun releaseIntents() = Intents.release()
 
     @Test
-    fun `test_initializeView()`() {
+    fun `test_initializeView`() {
         withActivity<SettingsActivity> { activity ->
             val viewBinding: ActivitySettingsBinding = activity.getProperty("viewBinding")
             viewBinding.keepScreenOn.performClickPressed()
@@ -113,7 +113,7 @@ class SettingsActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewActionEmitted(),_OpenRateMe`() {
+    fun `test_onViewActionEmitted__OpenRateMe`() {
         every { viewModel.viewAction() } returns flowOf(SettingsViewModel.ViewAction.OpenRateMe)
         every { mockNavigator.navigate(Screen.RATE_ME, any()) } returns Unit
 
@@ -123,7 +123,7 @@ class SettingsActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewActionEmitted(),_OpenWebsite`() {
+    fun `test_onViewActionEmitted__OpenWebsite`() {
         every { viewModel.viewAction() } returns flowOf(SettingsViewModel.ViewAction.OpenWebsite)
         every { mockNavigator.navigate(Screen.WEBSITE, any()) } returns Unit
 
@@ -133,7 +133,7 @@ class SettingsActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewActionEmitted(),_RequestUriForBackup`() {
+    fun `test_onViewActionEmitted__RequestUriForBackup`() {
         every { viewModel.viewAction() } returns flowOf(SettingsViewModel.ViewAction.RequestUriForBackup)
 
         withActivityAndAssertion<SettingsActivity>({}) {
@@ -146,7 +146,7 @@ class SettingsActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewActionEmitted(),_RequestUriForRestore`() {
+    fun `test_onViewActionEmitted__RequestUriForRestore`() {
         every { viewModel.viewAction() } returns flowOf(SettingsViewModel.ViewAction.RequestUriForRestore)
 
         withActivityAndAssertion<SettingsActivity>({}) {
@@ -162,7 +162,7 @@ class SettingsActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewStateUpdated(),_with_completed_backup_state,_null_font_size_selection,_null_night_mode_selection,_null_highlight_color_selection,_and_null_error`() {
+    fun `test_onViewStateUpdated__with_completed_backup_state__null_font_size_selection__null_night_mode_selection__null_highlight_color_selection__and_null_error`() {
         every { viewModel.viewState() } returns flowOf(SettingsViewModel.ViewState(
             fontSizeScale = 1.0F,
             bodyTextSizePx = 2,
@@ -196,7 +196,7 @@ class SettingsActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test_onViewStateUpdated(),_with_completed_restore_state,_null_font_size_selection,_null_night_mode_selection,_null_highlight_color_selection,_and_null_error`() {
+    fun `test_onViewStateUpdated__with_completed_restore_state__null_font_size_selection__null_night_mode_selection__null_highlight_color_selection__and_null_error`() {
         every { viewModel.viewState() } returns flowOf(SettingsViewModel.ViewState(
             fontSizeScale = 1.0F,
             bodyTextSizePx = 2,

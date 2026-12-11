@@ -57,7 +57,7 @@ class ChapterListAdapterTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test_getGroupView()`() {
+    fun `test_getGroupView`() {
         val adapter = ChapterListAdapter(
             context = ApplicationProvider.getApplicationContext(),
             onViewEvent = { fail() },
@@ -85,7 +85,7 @@ class ChapterListAdapterTest : BaseUnitTest() {
     private fun TextView.typefaceStyle(): Int = typeface?.style ?: Typeface.NORMAL
 
     @Test
-    fun `test_getChildView()`() {
+    fun `test_getChildView`() {
         var selectChapterCalled = 0
         var bookToSelect = -1
         var chapterToSelect = -1

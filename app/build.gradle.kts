@@ -125,7 +125,10 @@ android {
 
     packaging {
         resources.excludes.add("**/NOTNOTICE")
-        jniLibs.excludes.add("**/libshared.so")
+        jniLibs {
+            excludes.add("**/libshared.so")
+            useLegacyPackaging = true
+        }
     }
 }
 

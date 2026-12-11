@@ -37,7 +37,7 @@ import kotlin.test.assertTrue
 @RunWith(AndroidJUnit4::class)
 class BundledDatabaseGenerator {
     @Test
-    fun generate() = runBlocking {
+    fun generate() = runBlocking<Unit> {
         val testAssets = InstrumentationRegistry.getInstrumentation().context.assets
         assumeTrue("No bundled-translation list supplied", testAssets.list("")?.contains("list.tsv") == true)
         val context = ApplicationProvider.getApplicationContext<Context>()

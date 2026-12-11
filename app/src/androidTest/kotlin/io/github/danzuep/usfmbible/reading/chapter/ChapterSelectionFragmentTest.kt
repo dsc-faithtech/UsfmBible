@@ -71,6 +71,6 @@ class ChapterSelectionFragmentTest : BaseFragmentTest() {
             chapterSelectionItems = emptyList(),
             error = ChapterSelectionViewModel.ViewState.Error.ChapterSelectionError(1, 2),
         ))
-        withFragmentAndAssertion<ChapterSelectionFragment, ReadingActivity>({}) { assertDialogDisplayed() }
+        withFragmentAndAssertion<ChapterSelectionFragment, ReadingActivity>({}, assertion = { assertDialogDisplayed() })
     }
 }

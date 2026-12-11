@@ -19,7 +19,8 @@ package io.github.danzuep.usfmbible.settings
 
 import io.github.danzuep.usfmbible.core.Settings
 import android.app.Application
-import android.content.Intentble.tests.TestContainer
+import android.content.Intent
+import io.github.danzuep.usfmbible.tests.TestContainer
 
 import androidx.test.espresso.intent.Intents
 import androidx.test.espresso.intent.Intents.intended

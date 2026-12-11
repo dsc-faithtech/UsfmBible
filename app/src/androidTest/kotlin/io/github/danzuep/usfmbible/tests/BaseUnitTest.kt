@@ -22,12 +22,9 @@ import java.util.Locale
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import io.github.danzuep.usfmbible.core.provider.CoroutineDispatcherProvider
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -50,7 +47,6 @@ abstract class BaseUnitTest {
     @CallSuper
     @BeforeTest
     open fun setup() {
-        Dispatchers.setMain(testDispatcher)
         Locale.setDefault(Locale.US)
     }
 
@@ -58,6 +54,5 @@ abstract class BaseUnitTest {
     @AfterTest
     open fun tearDown() {
         testScope.cancel()
-        Dispatchers.resetMain()
     }
 }

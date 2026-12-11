@@ -102,7 +102,7 @@ class AnnotatedVerseViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test loadAnnotatedVerses(), called in constructor, with exception`() = runTest {
+    fun `test_loadAnnotatedVerses(),_called_in_constructor,_with_exception`() = runTest {
         every { bibleReadingManager.currentTranslation() } returns flowOf("", MockContents.kjvShortName)
         every { settingsManager.settings() } returns flowOf(Settings.DEFAULT)
         every { verseAnnotationManager.sortOrder() } returns flowOf(Constants.SORT_BY_BOOK)
@@ -153,7 +153,7 @@ class AnnotatedVerseViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test loadAnnotatedVerses(), called in constructor, with empty result`() = runTest {
+    fun `test_loadAnnotatedVerses(),_called_in_constructor,_with_empty_result`() = runTest {
         every { bibleReadingManager.currentTranslation() } returns flowOf(MockContents.kjvShortName)
         coEvery { bibleReadingManager.readBookNames(MockContents.kjvShortName) } returns MockContents.kjvBookNames
         coEvery { bibleReadingManager.readBookShortNames(MockContents.kjvShortName) } returns MockContents.kjvBookShortNames
@@ -181,7 +181,7 @@ class AnnotatedVerseViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test loadAnnotatedVerses(), with exception`() = runTest {
+    fun `test_loadAnnotatedVerses(),_with_exception`() = runTest {
         every { verseAnnotationManager.sortOrder() } throws RuntimeException("random exception")
 
         annotatedVerseViewModel.loadAnnotatedVerses()
@@ -199,7 +199,7 @@ class AnnotatedVerseViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test loadAnnotatedVerses(), sort by book`() = runTest {
+    fun `test_loadAnnotatedVerses(),_sort_by_book`() = runTest {
         every { bibleReadingManager.currentTranslation() } returns flowOf(MockContents.kjvShortName)
         coEvery { bibleReadingManager.readBookNames(MockContents.kjvShortName) } returns MockContents.kjvBookNames
         coEvery { bibleReadingManager.readBookShortNames(MockContents.kjvShortName) } returns MockContents.kjvBookShortNames
@@ -252,7 +252,7 @@ class AnnotatedVerseViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test loadAnnotatedVerses(), called in constructor, sort by date`() = runTest {
+    fun `test_loadAnnotatedVerses(),_called_in_constructor,_sort_by_date`() = runTest {
         every { bibleReadingManager.currentTranslation() } returns flowOf(MockContents.kjvShortName)
         coEvery { bibleReadingManager.readBookNames(MockContents.kjvShortName) } returns MockContents.kjvBookNames
         coEvery { bibleReadingManager.readBookShortNames(MockContents.kjvShortName) } returns MockContents.kjvBookShortNames
@@ -313,7 +313,7 @@ class AnnotatedVerseViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test saveSortOrder() with exception`() = runTest {
+    fun `test_saveSortOrder()_with_exception`() = runTest {
         coEvery { verseAnnotationManager.saveSortOrder(Constants.SORT_BY_DATE) } throws RuntimeException("random exception")
 
         annotatedVerseViewModel.saveSortOrder(Constants.SORT_BY_DATE)
@@ -331,7 +331,7 @@ class AnnotatedVerseViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test saveSortOrder()`() = runTest {
+    fun `test_saveSortOrder()`() = runTest {
         coEvery { verseAnnotationManager.saveSortOrder(Constants.SORT_BY_DATE) } returns Unit
 
         annotatedVerseViewModel.markErrorAsShown(AnnotatedVerseViewModel.ViewState.Error.AnnotatedVersesLoadingError)
@@ -350,7 +350,7 @@ class AnnotatedVerseViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test openVerse() with exception`() = runTest {
+    fun `test_openVerse()_with_exception`() = runTest {
         coEvery { bibleReadingManager.saveCurrentVerseIndex(VerseIndex(0, 0, 0)) } throws RuntimeException("random exception")
 
         annotatedVerseViewModel.openVerse(VerseIndex(0, 0, 0))
@@ -368,7 +368,7 @@ class AnnotatedVerseViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test openVerse()`() = runTest {
+    fun `test_openVerse()`() = runTest {
         coEvery { bibleReadingManager.saveCurrentVerseIndex(VerseIndex(0, 0, 0)) } returns Unit
 
         val viewAction = async(Dispatchers.Unconfined) { annotatedVerseViewModel.viewAction().first() }
@@ -390,7 +390,7 @@ class AnnotatedVerseViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test loadPreview() with invalid verse index`() = runTest {
+    fun `test_loadPreview()_with_invalid_verse_index`() = runTest {
         annotatedVerseViewModel.loadPreview(VerseIndex.INVALID)
 
         assertEquals(
@@ -406,7 +406,7 @@ class AnnotatedVerseViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test loadPreview()`() = runTest {
+    fun `test_loadPreview()`() = runTest {
         coEvery { bibleReadingManager.currentTranslation() } returns flowOf(MockContents.kjvShortName)
         coEvery {
             bibleReadingManager.readVerses(MockContents.kjvShortName, 0, 0)

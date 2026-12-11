@@ -55,7 +55,7 @@ class HighlightsViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test buildAnnotatedVerseItem()`() {
+    fun `test_buildAnnotatedVerseItem()`() {
         assertEquals(
             AnnotatedVerseItem.Highlight(
                 Settings.DEFAULT,

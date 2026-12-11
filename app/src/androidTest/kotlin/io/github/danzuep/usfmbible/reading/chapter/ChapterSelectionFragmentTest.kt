@@ -44,7 +44,7 @@ class ChapterSelectionFragmentTest : BaseFragmentTest() {
     override fun createContainer(application: Application) = TestContainer(application, null, viewModel)
 
     @Test
-    fun `test onViewStateUpdated(), with null error`() {
+    fun `test_onViewStateUpdated(),_with_null_error`() {
         every { viewModel.viewState() } returns flowOf(ChapterSelectionViewModel.ViewState(
             currentBookIndex = 1,
             currentChapterIndex = 2,
@@ -64,7 +64,7 @@ class ChapterSelectionFragmentTest : BaseFragmentTest() {
     }
 
     @Test
-    fun `test onViewStateUpdated(), with ChapterSelectionError error`() {
+    fun `test_onViewStateUpdated(),_with_ChapterSelectionError_error`() {
         every { viewModel.viewState() } returns flowOf(ChapterSelectionViewModel.ViewState(
             currentBookIndex = -1,
             currentChapterIndex = -1,

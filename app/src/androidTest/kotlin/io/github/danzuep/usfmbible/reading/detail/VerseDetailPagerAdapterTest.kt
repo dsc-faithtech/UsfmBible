@@ -36,7 +36,7 @@ class VerseDetailPagerAdapterTest {
     )
 
     @Test
-    fun `test visibleVersePages with a single translation and no paratext`() {
+    fun `test_visibleVersePages_with_a_single_translation_and_no_paratext`() {
         assertEquals(
             listOf(VerseDetailPagerAdapter.PAGE_NOTE),
             visibleVersePages(verseDetail(downloadedTranslationCount = 1))
@@ -44,7 +44,7 @@ class VerseDetailPagerAdapterTest {
     }
 
     @Test
-    fun `test visibleVersePages with parallel translations and paratext`() {
+    fun `test_visibleVersePages_with_parallel_translations_and_paratext`() {
         assertEquals(
             listOf(VerseDetailPagerAdapter.PAGE_NOTE, VerseDetailPagerAdapter.PAGE_VERSES, VerseDetailPagerAdapter.PAGE_PARATEXT),
             visibleVersePages(verseDetail(downloadedTranslationCount = 2, footnotes = listOf("a note")))
@@ -52,7 +52,7 @@ class VerseDetailPagerAdapterTest {
     }
 
     @Test
-    fun `test defaultVersePage selects paratext when note is empty`() {
+    fun `test_defaultVersePage_selects_paratext_when_note_is_empty`() {
         assertEquals(
             VerseDetailPagerAdapter.PAGE_PARATEXT,
             defaultVersePage(verseDetail(crossReferences = listOf("1:1 Gen 1:1")))
@@ -60,7 +60,7 @@ class VerseDetailPagerAdapterTest {
     }
 
     @Test
-    fun `test defaultVersePage selects notes when note is not empty`() {
+    fun `test_defaultVersePage_selects_notes_when_note_is_not_empty`() {
         assertEquals(
             VerseDetailPagerAdapter.PAGE_NOTE,
             defaultVersePage(verseDetail(note = "just a note", footnotes = listOf("a note")))
@@ -68,7 +68,7 @@ class VerseDetailPagerAdapterTest {
     }
 
     @Test
-    fun `test defaultVersePage selects notes when there is no paratext`() {
+    fun `test_defaultVersePage_selects_notes_when_there_is_no_paratext`() {
         assertEquals(VerseDetailPagerAdapter.PAGE_NOTE, defaultVersePage(verseDetail()))
     }
 }

@@ -55,7 +55,7 @@ class HttpTranslationServiceTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test toRemoteTranslation()`() {
+    fun `test_toRemoteTranslation()`() {
         val info = RemoteTranslationInfo("eng_web", "World English Bible", "eng", 0L)
         val actual = httpTranslationService.toRemoteTranslation(
             info,
@@ -72,7 +72,7 @@ class HttpTranslationServiceTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test toRemoteTranslation() with a plain USFM book`() {
+    fun `test_toRemoteTranslation()_with_a_plain_USFM_book`() {
         val info = RemoteTranslationInfo("eng_web", "World English Bible", "eng", 0L)
         val usfm = "\\id GEN\n\\h Genesis\n\\c 1\n\\p\n\\v 1 In the beginning"
         val actual = httpTranslationService.toRemoteTranslation(info, ByteArrayInputStream(usfm.toByteArray()))

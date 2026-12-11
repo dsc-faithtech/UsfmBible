@@ -63,7 +63,7 @@ class AndroidNavigatorTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test navigate(), internal activities`() {
+    fun `test_navigate(),_internal_activities`() {
         testNavigate<ReadingActivity>(Screen.READING)
         testNavigate<SearchActivity>(Screen.SEARCH)
         testNavigate<TranslationsActivity>(Screen.TRANSLATIONS)
@@ -86,7 +86,7 @@ class AndroidNavigatorTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test navigate(), SCREEN_NOTES`() {
+    fun `test_navigate(),_SCREEN_NOTES`() {
         withActivity<ReadingActivity> { activity ->
             navigator.navigate(Screen.NOTES, mapOf("test_key" to "value"))
 
@@ -98,7 +98,7 @@ class AndroidNavigatorTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test navigate(), SCREEN_READING preserves intervening activities`() {
+    fun `test_navigate(),_SCREEN_READING_preserves_intervening_activities`() {
         withActivity<ReadingActivity> { activity ->
             navigator.navigate(Screen.READING)
 
@@ -109,7 +109,7 @@ class AndroidNavigatorTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test navigate(), SCREEN_RATE_ME`() {
+    fun `test_navigate(),_SCREEN_RATE_ME`() {
         withActivity<ReadingActivity> { activity ->
             navigator.navigate(Screen.RATE_ME)
 
@@ -120,7 +120,7 @@ class AndroidNavigatorTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test navigate(), SCREEN_WEBSITE`() {
+    fun `test_navigate(),_SCREEN_WEBSITE`() {
         withActivity<ReadingActivity> { activity ->
             navigator.navigate(Screen.WEBSITE)
 
@@ -131,7 +131,7 @@ class AndroidNavigatorTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test goBack()`() {
+    fun `test_goBack()`() {
         withActivity<ReadingActivity> { activity ->
             navigator.goBack()
             // Verify that onBackPressedDispatcher.onBackPressed() was called

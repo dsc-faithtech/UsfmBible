@@ -42,28 +42,28 @@ class SettingButtonTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test constructor, without attrs`() {
+    fun `test_constructor,_without_attrs`() {
         val button = SettingButton(context)
         assertTrue(button.findViewById<TextView>(R.id.title).text.isEmpty())
         assertTrue(button.findViewById<TextView>(R.id.description).text.isEmpty())
     }
 
     @Test
-    fun `test constructor, with only title`() {
+    fun `test_constructor,_with_only_title`() {
         val button = LayoutInflater.from(context).inflate(R.layout.test_setting_button_title, null) as SettingButton
         assertEquals("title", button.findViewById<TextView>(R.id.title).text.toString())
         assertTrue(button.findViewById<TextView>(R.id.description).text.isEmpty())
     }
 
     @Test
-    fun `test constructor, with only description`() {
+    fun `test_constructor,_with_only_description`() {
         val button = LayoutInflater.from(context).inflate(R.layout.test_setting_button_description, null) as SettingButton
         assertTrue(button.findViewById<TextView>(R.id.title).text.isEmpty())
         assertEquals("description", button.findViewById<TextView>(R.id.description).text.toString())
     }
 
     @Test
-    fun `test constructor, with title and description, then override`() {
+    fun `test_constructor,_with_title_and_description,_then_override`() {
         val button = LayoutInflater.from(context).inflate(R.layout.test_setting_button_both, null) as SettingButton
         assertEquals("title", button.findViewById<TextView>(R.id.title).text.toString())
         assertEquals("description", button.findViewById<TextView>(R.id.description).text.toString())

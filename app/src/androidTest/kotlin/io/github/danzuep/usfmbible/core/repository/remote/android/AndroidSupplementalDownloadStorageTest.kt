@@ -32,7 +32,7 @@ class AndroidSupplementalDownloadStorageTest {
     val temporaryFolder = TemporaryFolder()
 
     @Test
-    fun `keeps a download and replaces it only when content changes`() {
+    fun `keeps_a_download_and_replaces_it_only_when_content_changes`() {
         val url = "https://example.org/grc_sbl-nt.zip"
         var content = byteArrayOf(1, 2, 3)
         val storage = AndroidSupplementalDownloadStorage(temporaryFolder.newFolder()) {

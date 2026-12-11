@@ -27,7 +27,7 @@ import io.github.danzuep.usfmbible.core.Settings
 
 class TranslationsItemTest : BaseUnitTest() {
     @Test
-    fun `test DiffCallback`() {
+    fun `test_DiffCallback`() {
         val diffCallback = TranslationsDiffCallback()
 
         assertTrue(diffCallback.areItemsTheSame(

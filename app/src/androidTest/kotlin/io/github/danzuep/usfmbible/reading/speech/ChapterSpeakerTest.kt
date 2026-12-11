@@ -25,7 +25,7 @@ import kotlin.test.assertFailsWith
 
 class ChapterSpeakerTest {
     @Test
-    fun `higher rates are persisted and unsupported rates are rejected`() {
+    fun `higher_rates_are_persisted_and_unsupported_rates_are_rejected`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val firstPreferences = AndroidSpeechPreferences(context)
         val first = ChapterSpeaker(TestSpeechEngine(), firstPreferences, listener)
@@ -44,7 +44,7 @@ class ChapterSpeakerTest {
     }
 
     @Test
-    fun `verses without punctuation between them are spoken as one utterance`() {
+    fun `verses_without_punctuation_between_them_are_spoken_as_one_utterance`() {
         val engine = TestSpeechEngine()
         val events = mutableListOf<String>()
         val speaker = ChapterSpeaker(engine, TestSpeechPreferences(), listener(events))
@@ -73,7 +73,7 @@ class ChapterSpeakerTest {
     }
 
     @Test
-    fun `an incomplete sentence over the length limit is split at a comma`() {
+    fun `an_incomplete_sentence_over_the_length_limit_is_split_at_a_comma`() {
         val engine = TestSpeechEngine()
         val events = mutableListOf<String>()
         val speaker = ChapterSpeaker(engine, TestSpeechPreferences(), listener(events))

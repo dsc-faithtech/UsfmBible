@@ -27,7 +27,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 @RunWith(AndroidJUnit4::class)
 class AssetTranslationCatalogTest {
     @Test
-    fun `reads configured translation source and supplemental links`() {
+    fun `reads_configured_translation_source_and_supplemental_links`() {
         val catalog = AssetTranslationCatalog(ApplicationProvider.getApplicationContext<Application>())
         val source = catalog.sources().single()
 

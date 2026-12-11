@@ -54,7 +54,7 @@ class TranslationsActivityTest : BaseActivityTest() {
     override fun createContainer(application: Application) = TestContainer(application, mockNavigator, viewModel)
 
     @Test
-    fun `test adapter viewEvent, SelectTranslation`() {
+    fun `test_adapter_viewEvent,_SelectTranslation`() {
         withActivity<TranslationsActivity> { activity ->
             val adapter: TranslationsAdapter = activity.getProperty("adapter")
             val onViewEvent: (TranslationsAdapter.ViewEvent) -> Unit = adapter.getProperty("onViewEvent")
@@ -65,7 +65,7 @@ class TranslationsActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `download links dialog displays selectable zip filenames`() {
+    fun `download_links_dialog_displays_selectable_zip_filenames`() {
         val links = listOf("https://example.org/grc_sbl-nt.zip")
         every { viewModel.readDownloadLinks(any()) } answers {
             firstArg<(List<String>) -> Unit>().invoke(links)
@@ -84,7 +84,7 @@ class TranslationsActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test onViewActionEmitted(), GoBack`() {
+    fun `test_onViewActionEmitted(),_GoBack`() {
         every { viewModel.viewAction() } returns flowOf(TranslationsViewModel.ViewAction.GoBack)
         every { mockNavigator.goBack() } returns Unit
 
@@ -94,7 +94,7 @@ class TranslationsActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test onViewStateUpdated(), with null error`() {
+    fun `test_onViewStateUpdated(),_with_null_error`() {
         every { viewModel.viewState() } returns flowOf(TranslationsViewModel.ViewState(
             loading = true,
             items = emptyList(),
@@ -112,7 +112,7 @@ class TranslationsActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test onViewStateUpdated(), with completed downloading state, and TranslationDownloadingError error`() {
+    fun `test_onViewStateUpdated(),_with_completed_downloading_state,_and_TranslationDownloadingError_error`() {
         every { viewModel.viewState() } returns flowOf(TranslationsViewModel.ViewState(
             loading = false,
             items = listOf(
@@ -134,7 +134,7 @@ class TranslationsActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test onViewStateUpdated(), with completed removal state, and TranslationRemovalError error`() {
+    fun `test_onViewStateUpdated(),_with_completed_removal_state,_and_TranslationRemovalError_error`() {
         every { viewModel.viewState() } returns flowOf(TranslationsViewModel.ViewState(
             loading = false,
             items = listOf(

@@ -42,13 +42,13 @@ class SettingSectionHeaderTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test constructor, without attrs`() {
+    fun `test_constructor,_without_attrs`() {
         val header = SettingSectionHeader(context)
         assertTrue(header.findViewById<TextView>(R.id.title).text.isEmpty())
     }
 
     @Test
-    fun `test constructor, with title`() {
+    fun `test_constructor,_with_title`() {
         val header = LayoutInflater.from(context).inflate(R.layout.test_setting_section_header_title, null) as SettingSectionHeader
         assertEquals("title", header.findViewById<TextView>(R.id.title).text.toString())
     }

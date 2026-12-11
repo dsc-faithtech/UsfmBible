@@ -34,7 +34,7 @@ class VerseTransformerTest : BaseUnitTest() {
     private fun List<BaseItem>.paragraphs() = map { it as ParagraphItem }
 
     @Test
-    fun `test toParagraphItems without structure is one paragraph`() {
+    fun `test_toParagraphItems_without_structure_is_one_paragraph`() {
         val items = listOf(verse(0, "In"), verse(1, "the"), verse(2, "beginning")).toParagraphItems(mockk(), emptyList(), emptyList(), emptyList()).paragraphs()
         assertEquals(1, items.size)
         assertNull(items[0].heading)
@@ -43,7 +43,7 @@ class VerseTransformerTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test toParagraphItems marks the start of a chapter with its number`() {
+    fun `test_toParagraphItems_marks_the_start_of_a_chapter_with_its_number`() {
         val verses = listOf(
                 Verse(VerseIndex(0, 7, 0), Verse.Text("T", "One"), emptyList()),
                 Verse(VerseIndex(0, 7, 1), Verse.Text("T", "Two"), emptyList())
@@ -54,7 +54,7 @@ class VerseTransformerTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test toParagraphItems with headings and paragraphs`() {
+    fun `test_toParagraphItems_with_headings_and_paragraphs`() {
         val verses = listOf(
                 verse(0, "${HEADING}Creation${HEADING}${PARAGRAPH}One"),
                 verse(1, "Two ${PARAGRAPH}Three"),
@@ -71,7 +71,7 @@ class VerseTransformerTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test toParagraphItems only the last part of a split verse ends the verse`() {
+    fun `test_toParagraphItems_only_the_last_part_of_a_split_verse_ends_the_verse`() {
         val items = listOf(verse(0, "One ${PARAGRAPH}Two"), verse(1, "Three"))
                 .toParagraphItems(mockk(), emptyList(), emptyList(), emptyList()).paragraphs()
         assertEquals(listOf(false), items[0].segments.map { it.endsVerse })
@@ -79,7 +79,7 @@ class VerseTransformerTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test toParagraphItems with a heading in the middle of a verse`() {
+    fun `test_toParagraphItems_with_a_heading_in_the_middle_of_a_verse`() {
         val items = listOf(verse(0, "In the beginning${HEADING}Creation${HEADING}${PARAGRAPH}God made"))
                 .toParagraphItems(mockk(), emptyList(), emptyList(), emptyList()).paragraphs()
         assertEquals(2, items.size)
@@ -90,7 +90,7 @@ class VerseTransformerTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test toParagraphItems keeps a heading of a verse without text`() {
+    fun `test_toParagraphItems_keeps_a_heading_of_a_verse_without_text`() {
         val items = listOf(verse(0, "${HEADING}Title${HEADING}"), verse(1, "${PARAGRAPH}Text"))
                 .toParagraphItems(mockk(), emptyList(), emptyList(), emptyList()).paragraphs()
         assertEquals(1, items.size)
@@ -100,28 +100,28 @@ class VerseTransformerTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test toParagraphItems leaves notes out of the text`() {
+    fun `test_toParagraphItems_leaves_notes_out_of_the_text`() {
         val items = listOf(verse(0, "In${NOTE_MARK}fa note${NOTE_MARK} the beginning"), verse(1, "God${NOTE_MARK}x1:1 ref${NOTE_MARK}"))
                 .toParagraphItems(mockk(), emptyList(), emptyList(), emptyList()).paragraphs()
         assertEquals(listOf("In the beginning", "God"), items.single().segments.map { it.text })
     }
 
     @Test
-    fun `test toParagraphItems with bridged verses`() {
+    fun `test_toParagraphItems_with_bridged_verses`() {
         val items = listOf(verse(0, "One"), verse(1, "Two"), verse(2, ""), verse(3, "Four"))
                 .toParagraphItems(mockk(), emptyList(), emptyList(), emptyList()).paragraphs()
         assertEquals(listOf("1", "2-3", "4"), items.single().segments.map { it.label })
     }
 
     @Test
-    fun `test toParagraphItems with poetry`() {
+    fun `test_toParagraphItems_with_poetry`() {
         val items = listOf(verse(0, "${PARAGRAPH}\nLine one"), verse(1, "\n\u2003Line two"))
                 .toParagraphItems(mockk(), emptyList(), emptyList(), emptyList()).paragraphs()
         assertEquals(listOf("Line one", "\n\u2003Line two"), items.single().segments.map { it.text })
     }
 
     @Test
-    fun `test toStringForCopy keeps non-UTF8 characters and adds the translation name`() {
+    fun `test_toStringForCopy_keeps_non-UTF8_characters_and_adds_the_translation_name`() {
         val text = "${HEADING}Title${HEADING}${PARAGRAPH}\u201CHello\u201D\u2014world\u00A0now\n\u2003Line two"
         assertEquals(
                 "John 1:16 T\n> \u201CHello\u201D\u2014world\u00A0now\n> \u2003Line two\n\n",
@@ -130,7 +130,7 @@ class VerseTransformerTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test toStringForCopy as Markdown for a single verse`() {
+    fun `test_toStringForCopy_as_Markdown_for_a_single_verse`() {
         assertEquals(
                 "John 1:16 T\n> For God so loved the world\n\n",
                 listOf(verse(15, "For God so loved the world")).toStringForCopy("John")
@@ -138,7 +138,7 @@ class VerseTransformerTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test toStringForCopy as Markdown for poetry lines`() {
+    fun `test_toStringForCopy_as_Markdown_for_poetry_lines`() {
         assertEquals(
                 "John 1:16 T\n> Line one\n> \u2003Line two\n\n",
                 listOf(verse(15, "${PARAGRAPH}\nLine one\n\u2003Line two")).toStringForCopy("John")
@@ -146,18 +146,18 @@ class VerseTransformerTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test toStringForCopy uses the uppercase display name of the translation`() {
+    fun `test_toStringForCopy_uses_the_uppercase_display_name_of_the_translation`() {
         val verse = Verse(VerseIndex(0, 3, 8), Verse.Text("engwebu", "A"), emptyList())
         assertEquals("Genesis 4:9 WEBU\n> A\n\n", listOf(verse).toStringForCopy("Genesis"))
     }
 
     @Test
-    fun `test toStringForCopy splits verses that are not consecutive`() {
+    fun `test_toStringForCopy_splits_verses_that_are_not_consecutive`() {
         assertEquals("John 1:16 T\n> A\n\nJohn 1:18 T\n> C\n\n", listOf(verse(17, "C"), verse(15, "A")).toStringForCopy("John"))
     }
 
     @Test
-    fun `test toStringForCopy as Markdown for consecutive verses`() {
+    fun `test_toStringForCopy_as_Markdown_for_consecutive_verses`() {
         assertEquals(
                 "John 1:16-17 T\n> 16 A 17 B\n\n",
                 listOf(verse(15, "A"), verse(16, "B")).toStringForCopy("John")
@@ -165,7 +165,7 @@ class VerseTransformerTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test toStringForCopy adds the chapter mark only across chapters`() {
+    fun `test_toStringForCopy_adds_the_chapter_mark_only_across_chapters`() {
         fun isaiah(chapter: Int, verse: Int, text: String) = Verse(VerseIndex(22, chapter - 1, verse - 1), Verse.Text("T", text), emptyList())
         assertEquals(
                 "Isaiah 52:13-53:1 T\n> 13 A 14 B 15 C \u00B653:1 D\n\n",
@@ -179,13 +179,13 @@ class VerseTransformerTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test toStringForCopy gives each parallel translation the same kind of reference`() {
+    fun `test_toStringForCopy_gives_each_parallel_translation_the_same_kind_of_reference`() {
         val verse = Verse(VerseIndex(42, 0, 15), Verse.Text("engwebu", "A"), listOf(Verse.Text("kjv", "B")))
         assertEquals("John 1:16 WEBU\n> A\nJohn 1:16 KJV\n> B\n\n", listOf(verse).toStringForCopy("John"))
     }
 
     @Test
-    fun `test toStringForCopy isolates the chapter and reference in right to left text`() {
+    fun `test_toStringForCopy_isolates_the_chapter_and_reference_in_right_to_left_text`() {
         fun matthew(chapter: Int, verse: Int, text: String) = Verse(VerseIndex(39, chapter - 1, verse - 1), Verse.Text("T", text), emptyList())
         assertEquals(
                 "Matthew \u20661:25-2:1\u2069 T\n> 25 \u0628\u0635\u062D \u00B6\u20662:1\u2069 \u0628\u0639\u062F\n\n",
@@ -194,7 +194,7 @@ class VerseTransformerTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test stripStructure`() {
+    fun `test_stripStructure`() {
         assertEquals("One Two Three", "${HEADING}Title${HEADING}${PARAGRAPH}One\n\u2003Two${PARAGRAPH}Three".stripStructure())
     }
 

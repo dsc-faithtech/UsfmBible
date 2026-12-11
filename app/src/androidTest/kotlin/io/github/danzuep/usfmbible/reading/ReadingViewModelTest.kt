@@ -96,7 +96,7 @@ class ReadingViewModelTest : BaseUnitTest() {
         }
 
     @Test
-    fun `test currentReadingStatus`() = runTest {
+    fun `test_currentReadingStatus`() = runTest {
         every { bibleReadingManager.currentTranslation() } returns flowOf(MockContents.kjvShortName)
         every { bibleReadingManager.parallelTranslations() } returns flowOf(listOf(MockContents.cuvShortName))
         every { bibleReadingManager.currentVerseIndex() } returns flowOf(VerseIndex(1, 2, 3))
@@ -118,7 +118,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test currentReadingStatus keeps updating after book names failed to load`() = runTest {
+    fun `test_currentReadingStatus_keeps_updating_after_book_names_failed_to_load`() = runTest {
         val currentTranslation = MutableStateFlow(MockContents.kjvShortName)
         every { bibleReadingManager.currentTranslation() } returns currentTranslation
         every { bibleReadingManager.currentVerseIndex() } returns flowOf(VerseIndex(1, 2, 3))
@@ -138,7 +138,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test initial view state`() = runTest {
+    fun `test_initial_view_state`() = runTest {
         assertEquals(
             ReadingViewModel.ViewState(
                 settings = Settings.DEFAULT,
@@ -150,7 +150,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test settings`() = runTest {
+    fun `test_settings`() = runTest {
         val settings = Settings.DEFAULT.copy(keepScreenOn = false, showSearchButton = false)
         every { settingsManager.settings() } returns flowOf(settings)
 
@@ -160,7 +160,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test checkDownloadedTranslation with downloaded translation`() = runTest {
+    fun `test_checkDownloadedTranslation_with_downloaded_translation`() = runTest {
         every { translationManager.downloadedTranslations() } returns flowOf(listOf(MockContents.kjvDownloadedTranslationInfo))
 
         readingViewModel.checkDownloadedTranslation()
@@ -169,7 +169,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test checkDownloadedTranslation without downloaded translation`() = runTest {
+    fun `test_checkDownloadedTranslation_without_downloaded_translation`() = runTest {
         every { translationManager.downloadedTranslations() } returns flowOf(emptyList())
 
         readingViewModel.checkDownloadedTranslation()
@@ -181,7 +181,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test markErrorAsShown with different error`() = runTest {
+    fun `test_markErrorAsShown_with_different_error`() = runTest {
         every { translationManager.downloadedTranslations() } returns flowOf(emptyList())
         readingViewModel.checkDownloadedTranslation()
 
@@ -191,7 +191,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test selectTranslation`() = runTest {
+    fun `test_selectTranslation`() = runTest {
         coEvery { bibleReadingManager.saveCurrentTranslation("KJV") } returns Unit
         coEvery { bibleReadingManager.removeParallelTranslation("KJV") } returns Unit
 
@@ -203,7 +203,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test selectTranslation with exception`() = runTest {
+    fun `test_selectTranslation_with_exception`() = runTest {
         coEvery { bibleReadingManager.saveCurrentTranslation("KJV") } throws RuntimeException("random exception")
 
         readingViewModel.selectTranslation("KJV")
@@ -212,7 +212,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test selectChapter with exception`() = runTest {
+    fun `test_selectChapter_with_exception`() = runTest {
         coEvery { bibleReadingManager.saveCurrentVerseIndex(VerseIndex(1, 2, 0)) } throws RuntimeException("random exception")
 
         readingViewModel.selectChapter(1, 2)
@@ -221,7 +221,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test openReference`() = runTest {
+    fun `test_openReference`() = runTest {
         every { bibleReadingManager.currentTranslation() } returns flowOf(MockContents.kjvShortName)
         every { bibleReadingManager.currentVerseIndex() } returns flowOf(VerseIndex(0, 0, 0))
         coEvery { bibleReadingManager.readBookNames(MockContents.kjvShortName) } returns MockContents.kjvBookNames
@@ -236,7 +236,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test openReference with a downloaded version`() = runTest {
+    fun `test_openReference_with_a_downloaded_version`() = runTest {
         every { bibleReadingManager.currentTranslation() } returns flowOf(MockContents.kjvShortName)
         every { bibleReadingManager.currentVerseIndex() } returns flowOf(VerseIndex(0, 0, 0))
         every { translationManager.downloadedTranslations() } returns flowOf(listOf(MockContents.kjvDownloadedTranslationInfo))
@@ -253,7 +253,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test selectVerse`() = runTest {
+    fun `test_selectVerse`() = runTest {
         coEvery { bibleReadingManager.saveCurrentVerseIndex(VerseIndex(1, 2, 3)) } returns Unit
         val actions = collectViewActions()
 
@@ -263,7 +263,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test selectVerse with exception`() = runTest {
+    fun `test_selectVerse_with_exception`() = runTest {
         coEvery { bibleReadingManager.saveCurrentVerseIndex(VerseIndex(1, 2, 3)) } throws RuntimeException("random exception")
 
         readingViewModel.selectVerse(VerseIndex(1, 2, 3))
@@ -272,7 +272,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test updateCurrentVerse with exception does not set error`() = runTest {
+    fun `test_updateCurrentVerse_with_exception_does_not_set_error`() = runTest {
         coEvery { bibleReadingManager.saveCurrentVerseIndex(VerseIndex(1, 2, 3)) } throws RuntimeException("random exception")
 
         readingViewModel.updateCurrentVerse(VerseIndex(1, 2, 3))
@@ -281,7 +281,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test loadVerses`() = runTest {
+    fun `test_loadVerses`() = runTest {
         every { bibleReadingManager.currentTranslation() } returns flowOf(MockContents.kjvShortName)
         coEvery { bibleReadingManager.readStructuredVerses(MockContents.kjvShortName, 0, 0) } returns MockContents.kjvVerses
         coEvery { bookmarkManager.read(0, 0) } returns emptyList()
@@ -302,7 +302,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test loadVerses with exception`() = runTest {
+    fun `test_loadVerses_with_exception`() = runTest {
         every { bibleReadingManager.currentTranslation() } returns flowOf(MockContents.kjvShortName)
         coEvery { bibleReadingManager.readStructuredVerses(MockContents.kjvShortName, 0, 0) } throws RuntimeException("random exception")
         coEvery { bookmarkManager.read(0, 0) } returns emptyList()
@@ -315,7 +315,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test loadVerseDetail`() = runTest {
+    fun `test_loadVerseDetail`() = runTest {
         val verseIndex = VerseIndex(0, 0, 0)
         coEvery { bookmarkManager.read(verseIndex) } returns Bookmark(verseIndex, 12345L)
         coEvery { highlightManager.read(verseIndex) } returns Highlight(verseIndex, Highlight.COLOR_PURPLE, 12345L)
@@ -380,7 +380,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test loadVerseDetail with stored parallel translations in saved order`() = runTest {
+    fun `test_loadVerseDetail_with_stored_parallel_translations_in_saved_order`() = runTest {
         val verseIndex = VerseIndex(0, 0, 0)
         coEvery { bookmarkManager.read(verseIndex) } returns Bookmark(verseIndex, 0L)
         coEvery { highlightManager.read(verseIndex) } returns Highlight(verseIndex, Highlight.COLOR_NONE, 0L)
@@ -415,7 +415,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test reorderTranslations()`() = runTest {
+    fun `test_reorderTranslations()`() = runTest {
         coEvery { bibleReadingManager.reorderTranslations(listOf(MockContents.cuvShortName, MockContents.bbeShortName)) } returns Unit
 
         readingViewModel.reorderTranslations(listOf(MockContents.cuvShortName, MockContents.bbeShortName))
@@ -424,7 +424,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test loadVerseDetail with empty verses`() = runTest {
+    fun `test_loadVerseDetail_with_empty_verses`() = runTest {
         val verseIndex = VerseIndex(0, 0, 0)
         coEvery { bookmarkManager.read(verseIndex) } returns Bookmark(verseIndex, 0L)
         coEvery { highlightManager.read(verseIndex) } returns Highlight(verseIndex, Highlight.COLOR_PURPLE, 0L)
@@ -476,7 +476,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test loadVerseDetail with a single downloaded translation`() = runTest {
+    fun `test_loadVerseDetail_with_a_single_downloaded_translation`() = runTest {
         val verseIndex = VerseIndex(0, 0, 0)
         coEvery { bookmarkManager.read(verseIndex) } returns Bookmark(verseIndex, 0L)
         coEvery { highlightManager.read(verseIndex) } returns Highlight(verseIndex, Highlight.COLOR_NONE, 0L)
@@ -504,7 +504,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test loadVerseDetail with exception`() = runTest {
+    fun `test_loadVerseDetail_with_exception`() = runTest {
         val verseIndex = VerseIndex(0, 0, 0)
         coEvery { bookmarkManager.read(verseIndex) } throws RuntimeException("random exception")
         coEvery { highlightManager.read(verseIndex) } returns Highlight(verseIndex, Highlight.COLOR_PURPLE, 0L)
@@ -521,7 +521,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test saveBookmark`() = runTest {
+    fun `test_saveBookmark`() = runTest {
         timeProvider.currentTimeMillis = 1L
         coEvery { bookmarkManager.save(Bookmark(VerseIndex(1, 2, 3), 1L)) } returns Unit
         coEvery { bookmarkManager.remove(VerseIndex(1, 2, 3)) } returns Unit
@@ -539,7 +539,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test saveBookmark with exception`() = runTest {
+    fun `test_saveBookmark_with_exception`() = runTest {
         timeProvider.currentTimeMillis = 1L
         coEvery { bookmarkManager.save(Bookmark(VerseIndex(1, 2, 3), 1L)) } throws RuntimeException("random exception")
         val actions = collectViewActions()
@@ -551,7 +551,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test saveHighlight`() = runTest {
+    fun `test_saveHighlight`() = runTest {
         timeProvider.currentTimeMillis = 1L
         coEvery { highlightManager.save(Highlight(VerseIndex(1, 2, 3), Highlight.COLOR_BLUE, 1L)) } returns Unit
         coEvery { highlightManager.save(Highlight(VerseIndex(1, 2, 3), Highlight.COLOR_PURPLE, 1L)) } returns Unit
@@ -572,7 +572,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test saveHighlight with exception`() = runTest {
+    fun `test_saveHighlight_with_exception`() = runTest {
         coEvery { highlightManager.remove(VerseIndex(1, 2, 3)) } throws RuntimeException("random exception")
 
         readingViewModel.saveHighlight(VerseIndex(1, 2, 3), Highlight.COLOR_NONE)
@@ -581,7 +581,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test saveNote`() = runTest {
+    fun `test_saveNote`() = runTest {
         timeProvider.currentTimeMillis = 1L
         coEvery { noteManager.save(Note(VerseIndex(1, 2, 3), "note", 1L)) } returns Unit
         coEvery { noteManager.save(Note(VerseIndex(1, 2, 3), "updated note", 1L)) } returns Unit
@@ -602,7 +602,7 @@ class ReadingViewModelTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test saveNote with exception`() = runTest {
+    fun `test_saveNote_with_exception`() = runTest {
         coEvery { noteManager.remove(VerseIndex(1, 2, 3)) } throws RuntimeException("random exception")
 
         readingViewModel.saveNote(VerseIndex(1, 2, 3), "")

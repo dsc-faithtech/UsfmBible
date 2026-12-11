@@ -42,7 +42,7 @@ class ChapterSelectionViewTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test OT NT selection`() {
+    fun `test_OT_NT_selection`() {
         val chapterSelectionView = ChapterSelectionView(ApplicationProvider.getApplicationContext())
         chapterSelectionView.initialize { fail() }
         chapterSelectionView.setCurrentChapter(currentBookIndex = 0, currentChapterIndex = 0)
@@ -62,7 +62,7 @@ class ChapterSelectionViewTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test showBookNavigation`() {
+    fun `test_showBookNavigation`() {
         val chapterSelectionView = ChapterSelectionView(ApplicationProvider.getApplicationContext())
         chapterSelectionView.initialize { fail() }
         chapterSelectionView.setCurrentChapter(currentBookIndex = 0, currentChapterIndex = 0)
@@ -83,7 +83,7 @@ class ChapterSelectionViewTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test showChapters`() {
+    fun `test_showChapters`() {
         val chapterSelectionView = ChapterSelectionView(ApplicationProvider.getApplicationContext())
         chapterSelectionView.initialize { fail() }
         chapterSelectionView.setCurrentChapter(currentBookIndex = 1, currentChapterIndex = 2)

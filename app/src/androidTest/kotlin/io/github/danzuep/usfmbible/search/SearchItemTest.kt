@@ -32,7 +32,7 @@ import kotlin.test.assertTrue
 @RunWith(AndroidJUnit4::class)
 class SearchItemTest : BaseUnitTest() {
     @Test
-    fun `test DiffCallback`() {
+    fun `test_DiffCallback`() {
         val diffCallback = SearchAdapter.DiffCallback()
 
         assertTrue(diffCallback.areItemsTheSame(
@@ -121,7 +121,7 @@ class SearchItemTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test Note`() {
+    fun `test_Note`() {
         val actual = SearchItem.Note(
             settings = Settings.DEFAULT,
             verseIndex = VerseIndex(0, 0, 0),
@@ -135,7 +135,7 @@ class SearchItemTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test Verse`() {
+    fun `test_Verse`() {
         val actual = SearchItem.Verse(
             settings = Settings.DEFAULT,
             verseIndex = VerseIndex(0, 0, 0),

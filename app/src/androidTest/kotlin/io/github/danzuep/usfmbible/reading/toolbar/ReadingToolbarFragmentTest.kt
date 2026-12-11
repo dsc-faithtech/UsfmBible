@@ -52,7 +52,7 @@ class ReadingToolbarFragmentTest : BaseFragmentTest() {
     override fun createContainer(application: Application) = TestContainer(application, mockNavigator, readingToolbarViewModel, chapterSelectionViewModel)
 
     @Test
-    fun `test toolbar ViewEvent`() {
+    fun `test_toolbar_ViewEvent`() {
         `verify toolbar ViewEvent`(R.id.action_bookmarks, Screen.BOOKMARKS)
         `verify toolbar ViewEvent`(R.id.action_highlights, Screen.HIGHLIGHTS)
         `verify toolbar ViewEvent`(R.id.action_notes, Screen.NOTES)
@@ -74,7 +74,7 @@ class ReadingToolbarFragmentTest : BaseFragmentTest() {
     }
 
     @Test
-    fun `test onViewStateUpdated(), with null error`() {
+    fun `test_onViewStateUpdated(),_with_null_error`() {
         every { readingToolbarViewModel.viewState() } returns flowOf(ReadingToolbarViewModel.ViewState(
             title = "my title",
             translationItems = emptyList(),
@@ -88,7 +88,7 @@ class ReadingToolbarFragmentTest : BaseFragmentTest() {
     }
 
     @Test
-    fun `test onViewStateUpdated(), with ParallelTranslationRequestingError error`() {
+    fun `test_onViewStateUpdated(),_with_ParallelTranslationRequestingError_error`() {
         every { readingToolbarViewModel.viewState() } returns flowOf(ReadingToolbarViewModel.ViewState(
             title = "my title",
             translationItems = emptyList(),

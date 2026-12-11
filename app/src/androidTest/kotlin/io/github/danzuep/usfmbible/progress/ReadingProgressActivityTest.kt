@@ -50,7 +50,7 @@ class ReadingProgressActivityTest : BaseActivityTest() {
     override fun createContainer(application: Application) = TestContainer(application, mockNavigator, viewModel)
 
     @Test
-    fun `test adapter viewEvent, ExpandOrCollapseBook`() {
+    fun `test_adapter_viewEvent,_ExpandOrCollapseBook`() {
         withActivity<ReadingProgressActivity> { activity ->
             val adapter: ReadingProgressAdapter = activity.getProperty("adapter")
             val onViewEvent: (ReadingProgressAdapter.ViewEvent) -> Unit = adapter.getProperty("onViewEvent")
@@ -61,7 +61,7 @@ class ReadingProgressActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test adapter viewEvent, OpenVerse`() {
+    fun `test_adapter_viewEvent,_OpenVerse`() {
         withActivity<ReadingProgressActivity> { activity ->
             val adapter: ReadingProgressAdapter = activity.getProperty("adapter")
             val onViewEvent: (ReadingProgressAdapter.ViewEvent) -> Unit = adapter.getProperty("onViewEvent")
@@ -72,7 +72,7 @@ class ReadingProgressActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test onViewActionEmitted(), OpenReadingScreen`() {
+    fun `test_onViewActionEmitted(),_OpenReadingScreen`() {
         every { viewModel.viewAction() } returns flowOf(ReadingProgressViewModel.ViewAction.OpenReadingScreen)
         every { mockNavigator.navigate(Screen.READING, any()) } returns Unit
 
@@ -82,7 +82,7 @@ class ReadingProgressActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test onViewStateUpdated(), with null error`() {
+    fun `test_onViewStateUpdated(),_with_null_error`() {
         every { viewModel.viewState() } returns flowOf(ReadingProgressViewModel.ViewState(
             loading = true,
             items = emptyList(),
@@ -98,7 +98,7 @@ class ReadingProgressActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test onViewStateUpdated(), with ReadingProgressLoadingError error`() {
+    fun `test_onViewStateUpdated(),_with_ReadingProgressLoadingError_error`() {
         every { viewModel.viewState() } returns flowOf(ReadingProgressViewModel.ViewState(
             loading = false,
             items = listOf(ReadingProgressItem.Summary(Settings.DEFAULT, 0, 0, 0, 0, 0)),
@@ -114,7 +114,7 @@ class ReadingProgressActivityTest : BaseActivityTest() {
     }
 
     @Test
-    fun `test onViewStateUpdated(), with VerseOpeningError error`() {
+    fun `test_onViewStateUpdated(),_with_VerseOpeningError_error`() {
         every { viewModel.viewState() } returns flowOf(ReadingProgressViewModel.ViewState(
             loading = false,
             items = listOf(ReadingProgressItem.Summary(Settings.DEFAULT, 0, 0, 0, 0, 0)),

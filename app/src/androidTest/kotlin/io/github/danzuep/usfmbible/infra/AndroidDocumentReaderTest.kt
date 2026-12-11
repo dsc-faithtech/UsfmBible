@@ -27,7 +27,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 @RunWith(AndroidJUnit4::class)
 class AndroidDocumentReaderTest {
     @Test
-    fun `reads a cached file URI`() {
+    fun `reads_a_cached_file_URI`() {
         val application = ApplicationProvider.getApplicationContext<Application>()
         val file = File.createTempFile("supplemental-", ".zip", application.cacheDir)
         val content = byteArrayOf(1, 2, 3)

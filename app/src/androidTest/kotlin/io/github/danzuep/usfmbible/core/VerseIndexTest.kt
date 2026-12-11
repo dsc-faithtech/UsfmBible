@@ -24,7 +24,7 @@ import kotlin.test.assertTrue
 
 class VerseIndexTest : BaseUnitTest() {
     @Test
-    fun `test valid VerseIndex`() {
+    fun `test_valid_VerseIndex`() {
         for (bookIndex in 0 until Bible.BOOK_COUNT) {
             for (chapterIndex in 0 until Bible.getChapterCount(bookIndex)) {
                 assertTrue(VerseIndex(bookIndex, chapterIndex, 0).isValid())
@@ -33,13 +33,13 @@ class VerseIndexTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test VerseIndex with invalid book index`() {
+    fun `test_VerseIndex_with_invalid_book_index`() {
         assertFalse(VerseIndex(-1, 0, 0).isValid())
         assertFalse(VerseIndex(Bible.BOOK_COUNT, 0, 0).isValid())
     }
 
     @Test
-    fun `test VerseIndex with invalid chapter index`() {
+    fun `test_VerseIndex_with_invalid_chapter_index`() {
         for (bookIndex in 0 until Bible.BOOK_COUNT) {
             assertFalse(VerseIndex(bookIndex, -1, 0).isValid())
             assertFalse(VerseIndex(bookIndex, Bible.getChapterCount(bookIndex), 0).isValid())
@@ -47,7 +47,7 @@ class VerseIndexTest : BaseUnitTest() {
     }
 
     @Test
-    fun `test VerseIndex with invalid verse index`() {
+    fun `test_VerseIndex_with_invalid_verse_index`() {
         assertFalse(VerseIndex(0, 0, -1).isValid())
     }
 }

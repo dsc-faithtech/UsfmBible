@@ -46,7 +46,7 @@ class AppContainerTest : BaseContainerTest() {
     private val container get() = ApplicationProvider.getApplicationContext<Application>().container
 
     @Test
-    fun `test shared instances are created once`() {
+    fun `test_shared_instances_are_created_once`() {
         assertSame(container.navigator, container.navigator)
         assertSame(container.settingsManager, container.settingsManager)
         assertNotNull(container.backupManager)
@@ -56,7 +56,7 @@ class AppContainerTest : BaseContainerTest() {
     }
 
     @Test
-    fun `test view models can be created`() {
+    fun `test_view_models_can_be_created`() {
         listOf<KClass<out BaseViewModel<*, *>>>(
             ReadingProgressViewModel::class, ReadingViewModel::class, SearchViewModel::class, SettingsViewModel::class, TimelineViewModel::class, TranslationUpdatesViewModel::class, TranslationsViewModel::class, ChapterSelectionViewModel::class, ReadingToolbarViewModel::class, BookmarksViewModel::class, HighlightsViewModel::class, NotesViewModel::class,
         ).forEach { type -> assertNotNull(container.createViewModel(type)) }

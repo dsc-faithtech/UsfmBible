@@ -30,7 +30,7 @@ import kotlin.test.assertSame
 
 class SpeechNotificationTest {
     @Test
-    fun `known duration republishes notification but position ticks do not`() {
+    fun `known_duration_republishes_notification_but_position_ticks_do_not`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val manager = mockk<NotificationManager>(relaxed = true)
         val notificationSlot = slot<Notification>()

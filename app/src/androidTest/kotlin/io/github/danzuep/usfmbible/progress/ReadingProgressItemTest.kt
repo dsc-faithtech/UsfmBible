@@ -27,7 +27,7 @@ import kotlin.test.assertTrue
 
 class ReadingProgressItemTest : BaseUnitTest() {
     @Test
-    fun `test DiffCallback`() {
+    fun `test_DiffCallback`() {
         val diffCallback = ReadingProgressAdapter.DiffCallback()
 
         assertTrue(diffCallback.areItemsTheSame(

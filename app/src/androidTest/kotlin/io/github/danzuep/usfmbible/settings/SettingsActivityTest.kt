@@ -54,7 +54,6 @@ import io.github.danzuep.usfmbible.tests.BaseActivityTest
 import io.github.danzuep.usfmbible.tests.getProperty
 import io.github.danzuep.usfmbible.tests.performClickPressed
 import org.junit.runner.RunWith
-import io.github.danzuep.usfmbi
 @RunWith(AndroidJUnit4::class)
 class SettingsActivityTest : BaseActivityTest() {
     private val mockNavigator: Navigator = mockk()

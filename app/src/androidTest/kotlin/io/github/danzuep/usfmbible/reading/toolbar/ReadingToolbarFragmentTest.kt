@@ -53,16 +53,16 @@ class ReadingToolbarFragmentTest : BaseFragmentTest() {
 
     @Test
     fun `test_toolbar_ViewEvent`() {
-        `verify toolbar ViewEvent`(R.id.action_bookmarks, Screen.BOOKMARKS)
-        `verify toolbar ViewEvent`(R.id.action_highlights, Screen.HIGHLIGHTS)
-        `verify toolbar ViewEvent`(R.id.action_notes, Screen.NOTES)
-        `verify toolbar ViewEvent`(R.id.action_reading_progress, Screen.READING_PROGRESS)
-        `verify toolbar ViewEvent`(R.id.action_search, Screen.SEARCH)
-        `verify toolbar ViewEvent`(R.id.action_settings, Screen.SETTINGS)
-        `verify toolbar ViewEvent`(R.id.action_timeline, Screen.TIMELINE)
+        verify_toolbar_view_event(R.id.action_bookmarks, Screen.BOOKMARKS)
+        verify_toolbar_view_event(R.id.action_highlights, Screen.HIGHLIGHTS)
+        verify_toolbar_view_event(R.id.action_notes, Screen.NOTES)
+        verify_toolbar_view_event(R.id.action_reading_progress, Screen.READING_PROGRESS)
+        verify_toolbar_view_event(R.id.action_search, Screen.SEARCH)
+        verify_toolbar_view_event(R.id.action_settings, Screen.SETTINGS)
+        verify_toolbar_view_event(R.id.action_timeline, Screen.TIMELINE)
     }
 
-    private fun `verify toolbar ViewEvent`(@IdRes menuItemId: Int, screen: Screen) {
+    private fun verify_toolbar_view_event(@IdRes menuItemId: Int, screen: Screen) {
         every { mockNavigator.navigate(screen, any()) } returns Unit
 
         withFragment<ReadingToolbarFragment, ReadingActivity> { fragment ->

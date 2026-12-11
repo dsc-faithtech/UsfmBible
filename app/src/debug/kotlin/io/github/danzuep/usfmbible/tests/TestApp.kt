@@ -21,10 +21,23 @@ import io.github.danzuep.usfmbible.AppContainer
 import io.github.danzuep.usfmbible.ContainerHolder
 
 class TestApp : Application(), ContainerHolder {
-    override val container: AppContainer by lazy { factory?.invoke(this) ?: AppContainer(this) }
+    private var currentContainer: AppContainer? = null
+
+    override val container: AppContainer
+        get() = currentContainer ?: (factory?.invoke(this) ?: AppContainer(this)).also { currentContainer = it }
+
+    init {
+        instance = this
+    }
 
     companion object {
+        private var instance: TestApp? = null
+
         @JvmStatic
         var factory: ((Application) -> AppContainer)? = null
+            set(value) {
+                field = value
+                instance?.currentContainer = null
+            }
     }
 }

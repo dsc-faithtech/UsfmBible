@@ -27,6 +27,8 @@ import androidx.test.core.app.ApplicationProvider
 import io.github.danzuep.usfmbible.R
 
 abstract class BaseFragmentTest : BaseContainerTest() {
+    override val replaceMainDispatcher = false
+
     protected inline fun <reified F : Fragment, reified A : AppCompatActivity> withFragmentAndAssertion(
         crossinline block: (fragment: F) -> Unit,
         crossinline assertion: () -> Unit,

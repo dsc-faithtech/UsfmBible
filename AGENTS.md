@@ -14,16 +14,18 @@ Run local Gradle checks when the JDK 25 toolchain and Android SDK are available:
 
 ```text
 ./gradlew :shared:jvmTest
+./gradlew :app:testDebugUnitTest
 ./gradlew assembleDebug
 ./gradlew connectedDebugAndroidTest # with an emulator available
 ```
 
 Shared logic belongs in `shared/src/commonMain` with tests in `shared/src/commonTest`. Keep Android-specific behavior thin and cover it with focused instrumentation tests.
+App host tests live in `app/src/androidUnitTest` and run through Gradle's `test` source set; keep Robolectric confined to this host-test configuration for tests that directly exercise Android SDK classes. Tests that require real device behavior belong in `app/src/androidTest`.
 
 Use GitHub Actions if the local environment lacks the SDK or cannot resolve Android dependencies; do not spend time installing SDKs or configuring mirrors:
 
 - `Shared tests` runs for changes under `shared/`.
-- `Android CI` builds the app and runs instrumentation tests for `app/`, Gradle, or workflow changes.
+- `Android CI` runs app host tests, builds the app, and runs instrumentation tests for `app/`, Gradle, or workflow changes.
 - Emulator smoke and instrumented tests: `gh workflow run smoke-test.yml --ref <branch>`. The workflow accepts `test_class` to target instrumented tests; artifacts include `instrumented-results` and `smoke-results`.
 - Check runs with `gh pr checks <number>` or `gh run list --branch <branch>`. Failed Android CI uploads `test-reports`; use `gh run view <id> --log-failed` and `gh run download <id> -n test-reports`.
 

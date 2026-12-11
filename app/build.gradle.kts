@@ -83,6 +83,10 @@ android {
         }
         getByName("debug") { java.setSrcDirs(setOf("src/debug/kotlin")) }
         getByName("release") { java.setSrcDirs(setOf("src/release/kotlin")) }
+        getByName("test") {
+            java.setSrcDirs(setOf("src/androidUnitTest/kotlin"))
+            resources.setSrcDirs(setOf("src/androidUnitTest/resources"))
+        }
         getByName("androidTest") {
             java.setSrcDirs(setOf("src/androidTest/kotlin"))
             // Optional: directory with real USFM books (e.g. HAG.usfm from the full WEB) for the instrumented tests.
@@ -123,11 +127,19 @@ android {
         }
     }
 
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        unitTests.isReturnDefaultValues = true
+        unitTests.all { test ->
+            test.maxParallelForks = (Runtime.getRuntime().availableProcessors() / 2).coerceAtLeast(1)
+            test.jvmArgs("--enable-native-access=ALL-UNNAMED", "--sun-misc-unsafe-memory-access=allow", "-Xshare:off")
+        }
+    }
+
     packaging {
         resources.excludes.add("**/NOTNOTICE")
         jniLibs {
             excludes.add("**/libshared.so")
-            useLegacyPackaging = true
         }
     }
 }
@@ -156,15 +168,19 @@ dependencies {
     implementation(Dependencies.kermit)
     implementation(Dependencies.materialComponent)
 
+    testImplementation(Dependencies.Kotlin.test)
+    testImplementation(Dependencies.Kotlin.coroutinesTest)
+    testImplementation(Dependencies.Kotlin.reflect)
+    testImplementation(Dependencies.AndroidX.Test.core)
+    testImplementation(Dependencies.AndroidX.Test.junit)
+    testImplementation(Dependencies.mockk)
+    testImplementation(Dependencies.robolectric)
+    debugImplementation(Dependencies.AndroidX.Fragment.test)
+
     androidTestImplementation(Dependencies.Kotlin.test)
-    androidTestImplementation(Dependencies.Kotlin.coroutinesTest)
-    androidTestImplementation(Dependencies.Kotlin.reflect)
     androidTestImplementation(Dependencies.AndroidX.Test.core)
     androidTestImplementation(Dependencies.AndroidX.Test.junit)
     androidTestImplementation(Dependencies.AndroidX.Test.runner)
-    androidTestImplementation(Dependencies.AndroidX.Test.espresso)
-    androidTestImplementation(Dependencies.AndroidX.Test.espressoIntents)
-    androidTestImplementation(Dependencies.mockkAndroid)
 
     baselineProfile(project(":baselineprofile"))
 }

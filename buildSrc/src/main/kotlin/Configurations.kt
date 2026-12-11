@@ -82,6 +82,7 @@ object Versions {
     const val kermit = "2.2.0"
     const val materialComponent = "1.12.0"
     const val mockk = "1.14.11"
+    const val robolectric = "4.16.1"
 }
 
 object Dependencies {
@@ -115,6 +116,7 @@ object Dependencies {
 
         object Fragment {
             const val core = "androidx.fragment:fragment-ktx:${Versions.AndroidX.fragment}"
+            const val test = "androidx.fragment:fragment-testing:${Versions.AndroidX.fragment}"
         }
 
         object Lifecycle {
@@ -145,5 +147,5 @@ object Dependencies {
     const val materialComponent = "com.google.android.material:material:${Versions.materialComponent}"
 
     const val mockk = "io.mockk:mockk:${Versions.mockk}"
-    const val mockkAndroid = "io.mockk:mockk-android:${Versions.mockk}"
+    const val robolectric = "org.robolectric:robolectric:${Versions.robolectric}"
 }

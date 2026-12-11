@@ -19,7 +19,7 @@ package io.github.danzuep.usfmbible.core.repository.local.android
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
-import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.runBlocking
 import io.github.danzuep.usfmbible.core.repository.remote.RemoteTranslationInfo
 import io.github.danzuep.usfmbible.core.repository.remote.android.HttpTranslationService
 import io.github.danzuep.usfmbible.core.repository.local.android.db.AndroidDatabase
@@ -35,33 +35,35 @@ import kotlin.test.assertTrue
  * generated database and copyright notices from the app's external files.
  */
 @RunWith(AndroidJUnit4::class)
-class BundledDatabaseGenerator : BaseSqliteTest() {
+class BundledDatabaseGenerator {
     @Test
-    fun generate() = runTest {
+    fun generate() = runBlocking {
         val testAssets = InstrumentationRegistry.getInstrumentation().context.assets
         assumeTrue("No bundled-translation list supplied", testAssets.list("")?.contains("list.tsv") == true)
         val context = ApplicationProvider.getApplicationContext<Context>()
         val service = HttpTranslationService(context)
-        val storage = AndroidTranslationStorage(androidDatabase)
-
-        testAssets.open("list.tsv").bufferedReader().useLines { lines ->
-            lines.map { it.split('\t') }
-                .filter { it.size >= 3 }
-                .forEach { (shortName, name, language) ->
-                    val info = RemoteTranslationInfo(shortName.trim(), name.trim(), language.trim(), 0L)
-                    val translation = testAssets.open("translations/${info.shortName}.zip")
-                        .use { service.toRemoteTranslation(info, it) }
-                    storage.saveTranslation(
-                        translation.translationInfo.toTranslationInfo(true),
-                        translation.bookNames,
-                        translation.bookShortNames,
-                        translation.verses
-                    )
-                }
+        val androidDatabase = AndroidDatabase(context)
+        try {
+            val storage = AndroidTranslationStorage(androidDatabase)
+            testAssets.open("list.tsv").bufferedReader().useLines { lines ->
+                lines.map { it.split('\t') }
+                    .filter { it.size >= 3 }
+                    .forEach { (shortName, name, language) ->
+                        val info = RemoteTranslationInfo(shortName.trim(), name.trim(), language.trim(), 0L)
+                        val translation = testAssets.open("translations/${info.shortName}.zip")
+                            .use { service.toRemoteTranslation(info, it) }
+                        storage.saveTranslation(
+                            translation.translationInfo.toTranslationInfo(true),
+                            translation.bookNames,
+                            translation.bookShortNames,
+                            translation.verses
+                        )
+                    }
+            }
+            androidDatabase.writableDatabase.disableWriteAheadLogging()
+        } finally {
+            androidDatabase.close()
         }
-
-        androidDatabase.writableDatabase.disableWriteAheadLogging()
-        androidDatabase.close()
         val outputDirectory = File(context.getExternalFilesDir(null), "bundled").apply { mkdirs() }
         val output = File(outputDirectory, AndroidTranslationStorage.PREBUILT_ASSET.substringAfterLast('/'))
         context.getDatabasePath(AndroidDatabase.DATABASE_NAME).copyTo(output, overwrite = true)

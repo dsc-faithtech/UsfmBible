@@ -24,14 +24,14 @@ import platform.Foundation.NSLocaleLanguageCode
 
 actual fun Int.localized(): String {
     val formatter = NSNumberFormatter()
-    formatter.locale = NSLocale.currentLocale
+    formatter.locale = NSLocale.currentLocale()
     formatter.numberStyle = NSNumberFormatterDecimalStyle
     formatter.usesGroupingSeparator = false
-    return formatter.stringFromNumber(NSNumber.numberWithInt(this)) ?: toString()
+    return formatter.stringFromNumber(NSNumber(int = this)) ?: toString()
 }
 
 actual fun userLanguageName(): String {
-    val locale = NSLocale.currentLocale
+    val locale = NSLocale.currentLocale()
     val language = locale.objectForKey(NSLocaleLanguageCode) as? String ?: return "English"
     return locale.displayNameForKey(NSLocaleLanguageCode, language) as? String ?: language
 }

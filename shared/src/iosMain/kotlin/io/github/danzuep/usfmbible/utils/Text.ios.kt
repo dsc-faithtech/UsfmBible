@@ -20,10 +20,10 @@ import platform.Foundation.NSLocale
 import platform.Foundation.NSString
 
 actual fun String.lowercaseForUser(): String =
-    NSString.create(string = this).lowercaseStringWithLocale(NSLocale.currentLocale) as String
+    NSString(string = this).lowercaseStringWithLocale(NSLocale.currentLocale()) as String
 
 actual fun String.composeUnicode(): String =
-    NSString.create(string = this).precomposedStringWithCanonicalMapping as String
+    NSString(string = this).precomposedStringWithCanonicalMapping as String
 
 actual fun String.isWordCharacterBefore(index: Int): Boolean =
     index > 0 && this[index - 1].isLetterOrDigit() || index > 0 && this[index - 1] == '_'

@@ -17,15 +17,12 @@
 package io.github.danzuep.usfmbible.ui
 
 import platform.Foundation.NSLocale
-import platform.Foundation.NSLocaleISO3LanguageCode
 import platform.Foundation.NSLocaleLanguageCode
 
 private fun languageCode(language: String): String = language.substringBefore('_').substringBefore('-')
 
-private fun iso3(code: String): String? {
-    if (code.length == 3) return code.lowercase()
-    return NSLocale(localeIdentifier = code).objectForKey(NSLocaleISO3LanguageCode) as? String
-}
+private fun localeLanguageCode(code: String): String =
+    NSLocale(localeIdentifier = languageNameFallbackCode(code)).languageCode.lowercase()
 
 actual fun languageDisplayName(language: String): String {
     val code = languageCode(language)
@@ -44,9 +41,8 @@ actual fun languageDisplayNameWithNative(language: String): String {
 }
 
 actual fun languageMatchesUserLocale(language: String): Boolean {
-    val requested = iso3(languageCode(language))?.lowercase() ?: return false
-    val locale = NSLocale.currentLocale
-    val userCode = (locale.objectForKey(NSLocaleISO3LanguageCode) as? String)?.lowercase() ?: return false
+    val requested = localeLanguageCode(languageCode(language))
+    val userCode = NSLocale.currentLocale().languageCode.lowercase()
     if (requested == userCode) return true
     return areRelatedLanguages(userCode, requested)
 }
